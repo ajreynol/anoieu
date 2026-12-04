@@ -575,6 +575,68 @@ ledger is for; one per bucket would be filing the same thing three times.
 > [Closure](../bug_db/README.md#closure)
 > requires, and a fuzzer's output has no special standing.
 
+## Against the CPC checkers: pathos, pathos-eo and kairos
+
+On 2026-12-04 the fuzzer ran with five checkers at once. It found nothing
+against the three newer ones. This section is where that result is recorded,
+because a run that found nothing is not an episode for
+[`experience.md`](../docs/experience.md). It also says how to run it again.
+
+```bash
+CPC=<logos>/install/defs/Cpc.cached.eo \
+python3 -m anoieu_fuzz run --config anoieu_fuzz/cpc-checkers.json --mode proof \
+    --seed-corpus <logos>/test/regress/sexp --seed-corpus <harvested cvc5 proofs>
+```
+
+[`cpc-checkers.json`](cpc-checkers.json) names the five, with ethos as the
+reference. pathos-eo takes ethos's arguments, because it is a drop-in for
+ethos. pathos and kairos read only proofs, so they sit out `--mode signature`.
+`anoieu-fuzz checkers --config anoieu_fuzz/cpc-checkers.json` shows which
+binaries it would run. Each one can be pointed at a build with `$PATHOS`,
+`$PATHOS_EO` or `$KAIROS`. Use logos's flattened signature, not cvc5's.
+pathos and kairos are generated from logos's CPC, so all five then read the
+same calculus.
+
+| checker | revision |
+| --- | --- |
+| ethos | `6a4c7d13`, built from `main` |
+| logos | `0243b00e`, on logos's published CI build |
+| pathos, pathos-eo | `0303972`, built from `main` |
+| kairos | `62d658d`, an installed build that lake reported current |
+
+About 31,000 cases ran in total. 18,000 were in proof mode against all five
+checkers, over three runs, and one of those runs also checked reformatted
+copies. 11,000 were in signature mode, ethos against pathos-eo, both on their
+own and extending CPC. The seeds were logos's regression proofs and proofs
+harvested from cvc5, with the outer parentheses cvc5 prints removed.
+
+The oracle compares every checker with the reference, and only at the coarse
+verdict. The three newer checkers also make claims about each other, so a
+second pass logged every case where any of these relations failed, at the
+finer verdict:
+
+| relation | why it should hold | held? |
+| --- | --- | --- |
+| kairos says `correct` only where logos does | kairos is proved to refine logos | yes. The only exceptions were cases where logos timed out |
+| pathos never says `correct` where logos says `incorrect`, or where ethos refuses | pathos aims at logos's verdicts, and ethos defines which files are Eunoia | yes |
+| pathos-eo gives ethos's verdict | it is meant as a drop-in for ethos | yes, wherever ethos answered within 10 seconds |
+| none of the three crashes | | yes |
+
+That pass was a wrapper around `Session.ask` and is not in this repository.
+To repeat it, read the `every checker took` lines at the end of a run. They
+list each finer split among cases every checker took, as in
+`ethos=correct kairos=incomplete logos=incomplete pathos=incomplete pathos-eo=correct`.
+That split was the commonest one and is expected: logos and its descendants
+answer `incomplete` outside the fragment their theorem covers.
+
+Two things are not findings. pathos accepts some files that logos refuses
+while parsing: `program`, a `declare-rule` the proof never uses, `echo`, and
+indexed operators. pathos documents most of these as differences from logos.
+The runs also turned up a second ethos segfault, which is promoted under
+[`../tests/fuzz/`](../tests/fuzz) and recorded in
+[`bugs.json`](../bug_db/bugs.json). pathos-eo handles every variant of it
+without crashing.
+
 ## Running it in CI
 
 Not on push. A fuzzer that fails a build finds a new bug and turns somebody's
@@ -632,4 +694,5 @@ path is untested here.
 | [`anoieu_fuzz/checkers.py`](checkers.py) | running a checker and reducing what it said to `accept` / `reject` / `abnormal` |
 | [`anoieu_fuzz/triage.py`](triage.py) | the oracle, the buckets, the shrinker and the corpus |
 | [`anoieu_fuzz/cli.py`](cli.py) | `run`, `one`, `replay`, `shrink`, `checkers` |
+| [`anoieu_fuzz/cpc-checkers.json`](cpc-checkers.json) | ethos, logos, pathos, pathos-eo and kairos together, for the run in [Against the CPC checkers](#against-the-cpc-checkers-pathos-pathos-eo-and-kairos) |
 | [`tests/fuzz_cases.py`](../tests/fuzz_cases.py) | the harness, against checkers written in the suite so that neither ethos nor logos has to be on the machine |

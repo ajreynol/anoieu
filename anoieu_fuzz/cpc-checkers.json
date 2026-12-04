@@ -1,0 +1,22 @@
+{
+  "checkers": {
+    "ethos": {
+      "env": "ETHOS",
+      "modes": {
+        "proof": ["ethos", "--include={signature}", "--require-proof-of-false", "{file}"],
+        "signature": ["ethos", "{file}"]
+      }
+    },
+    "pathos-eo": {
+      "env": "PATHOS_EO",
+      "modes": {
+        "proof": ["pathos-eo", "--include={signature}", "--require-proof-of-false", "{file}"],
+        "signature": ["pathos-eo", "{file}"]
+      }
+    },
+    "logos": {"env": "LOGOS", "modes": {"proof": ["logos", "{file}"]}},
+    "pathos": {"env": "PATHOS", "modes": {"proof": ["pathos", "{file}"]}},
+    "kairos": {"env": "KAIROS", "modes": {"proof": ["kairos", "{file}"]}}
+  },
+  "reference": "ethos"
+}

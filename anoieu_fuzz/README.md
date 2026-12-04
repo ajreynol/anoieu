@@ -52,7 +52,7 @@ logos accepting a step whose stated conclusion the rule does not derive, and a
 binary literal where a constructor name belongs; and logos refusing parametric
 datatypes and binders, both of which cvc5 emits. Run against the CPC checkers
 pathos, pathos-eo and kairos, with ethos and logos alongside, it found nothing
-against the three. It did find a second ethos **segfault**: an operator whose
+against the three ([what was run](fuzzing.md#against-the-cpc-checkers-pathos-pathos-eo-and-kairos)). It did find a second ethos **segfault**: an operator whose
 `:right-assoc-nil` depends on its width, redeclared under another type and then
 applied. Fifteen reproducers are under
 [`../tests/fuzz/`](../tests/fuzz), and each is verified against a real build on
