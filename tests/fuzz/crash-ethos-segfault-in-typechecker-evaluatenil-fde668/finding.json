@@ -1,0 +1,30 @@
+{
+ "bucket": "crash-ethos-segfault-in-typechecker-evaluatenil-fde668",
+ "code": "FUZ0002",
+ "commands": 7,
+ "kind": "crash",
+ "mode": "signature",
+ "note": "an operator whose :right-assoc-nil depends on its implicit width, redeclared under another type and then applied, segfaults ethos in TypeChecker::evaluateNil during overload resolution (ethos 6a4c7d13 and the pinned 04a9b4d4); a fixed nil such as or's false does not. Found extending CPC with bvadd; reduced to stand alone. pathos-eo accepts the file",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "abnormal",
+   "detail": "",
+   "exit": -11,
+   "seconds": 0.009,
+   "status": "crash"
+  },
+  {
+   "checker": "pathos-eo",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.002,
+   "status": "correct"
+  }
+ ],
+ "owner": "ethos",
+ "seed": "7:2133",
+ "source": "mutated:generated",
+ "summary": "ethos crash, with nothing on either stream"
+}

@@ -50,7 +50,11 @@ proof cases were assembled around one construct at a time rather than written
 from the grammar alone: a **segfault** in ethos on `(declare-const y (_))`;
 logos accepting a step whose stated conclusion the rule does not derive, and a
 binary literal where a constructor name belongs; and logos refusing parametric
-datatypes and binders, both of which cvc5 emits. Fourteen reproducers are under
+datatypes and binders, both of which cvc5 emits. Run against the CPC checkers
+pathos, pathos-eo and kairos, with ethos and logos alongside, it found nothing
+against the three. It did find a second ethos **segfault**: an operator whose
+`:right-assoc-nil` depends on its width, redeclared under another type and then
+applied. Fifteen reproducers are under
 [`../tests/fuzz/`](../tests/fuzz), and each is verified against a real build on
 every push.
 

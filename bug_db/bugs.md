@@ -15,7 +15,7 @@ committed reproducers.
 | Producer | Open findings |
 | --- | ---: |
 | [Static analyzer](#static-analyzer) | 1 |
-| [Fuzzer](#fuzzer) | 2 |
+| [Fuzzer](#fuzzer) | 3 |
 
 ## Static analyzer
 
@@ -29,3 +29,4 @@ committed reproducers.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 48d0d19946863a67 | [FUZ0005](../anoieu_fuzz/fuzzing.md#the-codes) | ethos+logos | ethos accepted what logos refused: Error parsing proof: Error: parametric datatype List (...) is not supported | open | [tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc:2](../tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc#L2) | 2026-09-22 | 2026-09-22 |
 | 893a71805a2c431d | [FUZ0005](../anoieu_fuzz/fuzzing.md#the-codes) | ethos+logos | ethos accepted what logos refused: Error parsing proof: Error: no declaration of &lt;= takes N indices and N arguments | open | [tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc:2](../tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc#L2) | 2026-09-22 | 2026-09-22 |
+| 616a00f7b83e4a0a | [FUZ0002](../anoieu_fuzz/fuzzing.md#the-codes) | ethos | ethos crash, with nothing on either stream | open | [tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo:2](../tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo#L2) | 2026-12-04 | 2026-12-04 |

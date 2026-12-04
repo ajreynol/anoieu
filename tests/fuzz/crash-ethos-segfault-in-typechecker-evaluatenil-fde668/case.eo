@@ -1,0 +1,8 @@
+; anoieu-fuzz signature case, seed 7:2133 (mutated:generated), reduced by hand to stand alone
+(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const BitVec (-> Int Type))
+(declare-consts <binary> (BitVec (eo::len eo::self)))
+(declare-parameterized-const bvor ((m Int :implicit)) (-> (BitVec m) (BitVec m) (BitVec m)) :right-assoc-nil (eo::to_bin m 0))
+(declare-const bvor Type)
+(define y () (bvor #b01))

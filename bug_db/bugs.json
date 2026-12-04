@@ -1765,6 +1765,42 @@
       "closed_commit": "2afc6986c91dd60f1fecfbec7d35d300671db8ff",
       "closed_pr": "https://github.com/cvc5/logos/pull/471",
       "closed_by": "logos"
+    },
+    {
+      "id": "616a00f7b83e4a0a",
+      "bug": "FUZ0002-crash-ethos-segfault-in-typechecker-evaluatenil-fde668",
+      "tool": "anoieu-fuzz",
+      "description": "ethos crash, with nothing on either stream",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "bucket": "crash-ethos-segfault-in-typechecker-evaluatenil-fde668",
+      "code": "FUZ0002",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "crash",
+      "mode": "signature",
+      "note": "an operator whose :right-assoc-nil depends on its implicit width, redeclared under another type and then applied, segfaults ethos in TypeChecker::evaluateNil during overload resolution (ethos 6a4c7d13 and the pinned 04a9b4d4); a fixed nil such as or's false does not. Found extending CPC with bvadd; reduced to stand alone. pathos-eo accepts the file",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "abnormal",
+          "detail": "",
+          "exit": -11,
+          "seconds": 0.009,
+          "status": "crash"
+        },
+        {
+          "checker": "pathos-eo",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.002,
+          "status": "correct"
+        }
+      ],
+      "owner": "ethos",
+      "seed": "7:2133",
+      "source": "mutated:generated",
+      "where": "tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo:2"
     }
   ]
 }
