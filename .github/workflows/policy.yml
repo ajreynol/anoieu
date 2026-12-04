@@ -16,18 +16,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: the repository being checked
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: target
           persist-credentials: false
       - name: the latest anoieu implementation
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajreynol/anoieu
           ref: main
           path: checker
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: check the selected policy contract

@@ -16,15 +16,15 @@ jobs:
       matrix:
         python: ["3.10", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: the required koine version
         id: koine
         run: |
           python3 -c 'from anoieu_analyzer.reporting import koine; print("commit=" + koine.pinned())' >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ajreynol/koine
           ref: ${{ steps.koine.outputs.commit }}
@@ -41,8 +41,8 @@ jobs:
   documentation-up-to-date:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: how much evidence there is that the documentation is current
@@ -51,8 +51,8 @@ jobs:
   policy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python3 scripts/policy_check.py --policy-version 1
@@ -65,8 +65,8 @@ jobs:
   corpus:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # The counts must be current and every finding must reach the database.
@@ -102,8 +102,8 @@ jobs:
   oracle:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # Both oracle checkouts use the commits recorded in anoieu_analyzer/reporting/config/deps.lock.
@@ -118,7 +118,7 @@ jobs:
           PY
       # A pinned commit keeps this job independent of branch deletion.
       - name: check out ethos
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cvc5/ethos
           ref: ${{ steps.lock.outputs.ethos }}
@@ -130,7 +130,7 @@ jobs:
       # commit, so it is kept between runs
       - name: cached build
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: corpus/ethos/build
           key: ethos-${{ runner.os }}-${{ steps.ethos.outputs.sha }}
@@ -142,7 +142,7 @@ jobs:
           cmake --build corpus/ethos/build -j"$(nproc)"
       # Proof reproducers need the pinned CPC signature as well as ethos.
       - name: check out the CPC signature
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cvc5/cvc5
           ref: ${{ steps.lock.outputs.cvc5 }}
@@ -184,7 +184,7 @@ jobs:
           fi
       - name: what the fuzzer found
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fuzz-findings
           path: fuzz-findings/
@@ -199,8 +199,8 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: what the checks say about the current tips
@@ -208,7 +208,7 @@ jobs:
           python3 scripts/run.py
           git --no-pager diff --stat
       - name: the regenerated report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: report
           path: |
