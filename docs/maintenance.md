@@ -32,12 +32,12 @@ in the same directory:
 | **the repository's own records**, which belong to no tool | `docs/` |
 
 `docs/` holds four and is meant to: [`history.md`](history.md),
-[`discussion.md`](discussion.md), this page, and the successor letter.
+[`discussion.md`](discussion.md), [`experience.md`](experience.md) and this page.
 
 **Every document is named in [the index](../README.md)**, which is a section of
 the front page, and `check_every_document_indexed` fails the build if one is
-not. Two things are deliberately outside it: the successor letter, and anything
-under `tools/`, because an unadvertised child gets no row and no link inward.
+not. One thing is deliberately outside it: anything under `tools/`, because an
+unadvertised child gets no row and no link inward.
 
 Keep generated documents with their generators, and say at the top of each that
 it is generated. The database is additive and **irreplaceable**: the verdicts,

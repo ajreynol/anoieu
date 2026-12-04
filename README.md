@@ -210,11 +210,9 @@ A document lives with the thing it describes: the analyzer's documents are in
 | [`docs/discussion.md`](docs/discussion.md) | **correspondence with the other tools**: live questions, proposals, notices and replies. A defect with a path and a line number is not here; it is a finding |
 | [`docs/history.md`](docs/history.md) | **how things came to be**, and the only page that may carry an account of it |
 
-**Two things here are deliberately outside this index.**
-`docs/letter-to-kanon.md`, because a letter from one office-holder to the next is
-an account rather than documentation and the law that requires it says so. And
-any child project under `tools/`, because a child this repository does not
-advertise gets no row here and no link inward — it keeps its own index inside its
+**One thing here is deliberately outside this index:** any child project under
+`tools/`, because a child this repository does not advertise gets no row here
+and no link inward — it keeps its own index inside its
 own directory, and listing `tools/` is how it is meant to be found.
 
 ### Generated

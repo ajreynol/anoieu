@@ -142,13 +142,6 @@ GENERATED = ["bug_db/corpus.md", "anoieu_analyzer/checks.md"]
 HOME_PATH = r"(?<![\w/])(/home/[\w.-]+|/Users/[\w.-]+)/"
 BINARY = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".ico", ".pyc", ".zip", ".gz"}
 INDEX_EXEMPT = {"README.md"}
-#: A letter from one president to the next is the other thing in `docs/` that is
-#: deliberately unindexed. The laws hold that it is an account and not
-#: documentation -- nothing checks it, and it is in no index -- so indexing it
-#: would be this checker overruling the page it is written to enforce. Matched
-#: by name rather than listed, because the next one is addressed to somebody
-#: whose name nobody here knows yet.
-INDEX_EXEMPT_RE = r"^letter-to-[\w.-]+\.md$"
 COMPETING_ENTRY = ["INTRODUCTION.md", "OVERVIEW.md", "ABOUT.md", "GUIDE.md", "START.md"]
 
 KINDS = {"request", "proposal", "question", "notice", "answer"}
@@ -781,7 +774,7 @@ def check_docs_index() -> list[str]:
         if not path.endswith(".md"):
             continue
         base = os.path.basename(path)
-        if base in INDEX_EXEMPT or re.match(INDEX_EXEMPT_RE, base):
+        if base in INDEX_EXEMPT:
             continue
         if base not in index:
             bad.append(f"{path} is not named in {where}")
@@ -812,7 +805,7 @@ def check_every_document_indexed() -> list[str]:
         base = os.path.basename(rel)
         if rel in {where, "README.md"} or base in INDEX_EXEMPT:
             continue
-        if re.match(INDEX_EXEMPT_RE, base) or rel.startswith("tools/"):
+        if rel.startswith("tools/"):
             continue
         if rel not in index and f"]({base})" not in index:
             bad.append(f"{rel} is a document and is named in no index")

@@ -28,13 +28,13 @@ Links below follow the files moved on 2026-09-18; historical path names remain a
 
 
 **Anoieu's development record, including its work as president.** One section
-per stretch, oldest first. This account stays here when the office moves.
+per stretch, oldest first. Anoieu held the presidency in Stretch 1; kanon holds
+it now, as a standing office.
 
 During rapid development, this account focuses on behavior, interfaces,
 membership and decisions. Routine fixes and intermediate edits belong in git.
 
-**No procedure lives here.** How this file is kept — who may write it, what a
-stretch entry must contain, how it is kept when the office changes hands — is in
+**No procedure lives here.** How a history is kept is in
 [`laws.md`](https://github.com/ajreynol/kanon/blob/main/docs/laws.md). **This page is the record; that page is the rules.**
 
 ---
@@ -500,7 +500,7 @@ commands and prompts in the second table are not in it**; several of them are
 [koine](https://github.com/ajreynol/koine)'s `eo_cmd/` today. This table records
 where they were proposed to go, which is what a planning record is for, and
 naming them is as far as it goes. Unresolved boundaries are listed below.
-Our history and letters stay here under [LAW 4](https://github.com/ajreynol/kanon/blob/main/docs/laws.md#law-4--the-president-writes-historymd-in-its-own-repository-and-a-letter-to-its-successor).
+Our history stays here.
 
 **Proposed for kanon: the collected values.** Every one is a register or a governing
 document — something that **decides** rather than describes. A child project is
@@ -567,7 +567,6 @@ earlier contents remain in git. `docs/misc/` no longer holds any files.
 | `report-card.md` | **the assessment of Arete**, as the plan read on 2026-09-15: it stayed because the assessor must not be the governor. **Superseded 2026-09-17** — the role moved with stathmos and the page has followed it. [stathmos's edition](https://github.com/ajreynol/kanon/blob/main/tools/stathmos/docs/report-card.md) is the live one; the copy here, last graded 2026-09-02, is removed |
 | [tekmerion](../tools/tekmerion/README.md) | **anoieu's route to a verified answer to *is the documentation up to date*.** The central policy says a stale document is a defect; this is the only thing here aimed at checking that mechanically |
 | [`history.md`](history.md) | anoieu's own development record. It stays here, including earlier stretch entries, under LAW 4 |
-| `letter-to-kanon.md` | **letters do not travel.** LAW 4 |
 
 ### Remaining boundaries
 
@@ -1025,6 +1024,20 @@ withdrawn and the proposal abandoned, which is an answer and not a silence.
 convention did *not* fail to survive the handoff, as we said it had. It survived
 intact and kanon deleted it the next morning in a simplification pass. Ours was
 the more flattering account of the two and it was wrong.
+
+### The presidency became a standing office — 2026-12-04
+
+**kanon simplified the laws in
+[`1687dc6`](https://github.com/ajreynol/kanon/commit/1687dc64a74db96bf64633e3135475197fef8157).**
+The presidency is now a standing office rather than one that expires with a
+stretch, and a stretch is only a period that activity is measured over. The
+rules for handing the office over are gone, along with limbo and the kanon-ball
+mark.
+
+**This tree followed.** The document those succession rules required here is
+removed, and the policy checker's index exemption for it went with it: every
+document in `docs/` is now indexed. The Stretch 1 and 2 accounts above are left
+as written: they record the office as it then was.
 
 ## What a run learned about itself
 

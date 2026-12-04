@@ -233,8 +233,8 @@ be complete. This is the evidence it named, delivered because it was named.
 already pinned to a commit needs nothing
 
 **Every document in this repository now lives beside the thing it describes**,
-and `docs/` keeps only the four records that are the repository's rather than any
-tool's: `history.md`, `discussion.md`, `maintenance.md` and the successor letter.
+and `docs/` keeps only the records that are the repository's rather than any
+tool's: `history.md`, `discussion.md` and `maintenance.md`.
 The documentation index is a section of the front page. Nothing was deleted
 except one pointer page, and no content changed in the move.
 
