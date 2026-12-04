@@ -1680,7 +1680,13 @@
       "owner": "ethos+logos",
       "seed": "final:619",
       "source": "feature",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-0e9250/case.cpc:2"
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-0e9250/case.cpc:2",
+      "closed_verdict": "fixed and landed",
+      "closed_by": "logos",
+      "closed_commit": "e0cdc333ed0a9e02e0bae2018792013aacda2226",
+      "closed_pr": "https://github.com/cvc5/logos/pull/517",
+      "closed_on": "2026-12-04",
+      "closed_why": "logos's parser now reads `lambda` as a binder, the same way it reads `forall` and `exists`: logos #517 changed `docs/parser.md` from \"Logos has no representation for it, so a term using it is not read\" to \"`lambda` is a binder in CPC too and is read the same way\". logos moved; ethos accepted the file before and still does. On replay ethos answers `correct` and logos answers `incomplete` (\"assumption N has no SMT-LIB translation, so this proof is outside the fragment the correctness theorem covers\"), which the fuzzer reads as agreement, and the replay reports that every checker agreed. The underaccept no longer reproduces. The note's second half holds too: the same refutation with `forall` or `exists` in place of `lambda` is `correct` for both. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 6a4c7d13147de9268138c301781c0d45238313fa and logos built at 0243b00e994acf75ed88f4e65269bb529ae639ff (`main` but for #545, string-rewrite proofs only, with the Lean build logos's CI published as build-0243b00e restored and `lake build logos` run), both exported on 2026-12-04, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. The commit was identified by reading logos's history, not by bisecting a build: E11's replay at logos `main` cf18742973861b3718d04c5f25775448098ff474 on 2026-11-17 still reproduced the refusal, and #517 (2026-11-20) is the one change since then to how the parser reads `lambda`."
     },
     {
       "id": "893a71805a2c431d",

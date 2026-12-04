@@ -58,8 +58,8 @@ fails when it is stale, so no closure has to remember to update it.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | cvc5 | 38 | 25 | 0 | 0 | 13 | 0 |
 | ethos | 22 | 2 | 9 | 4 | 7 | 0 |
-| logos | 24 | 5 | 0 | 2 | 0 | 17 |
-| **total** | **84** | **32** | **9** | **6** | **20** | **17** |
+| logos | 25 | 6 | 0 | 2 | 0 | 17 |
+| **total** | **85** | **33** | **9** | **6** | **20** | **17** |
 
 Closed observations only, counted from [`bug_db/bugs.json`](../bug_db/bugs.json); do not edit by hand. A disagreement between two checkers counts against the one whose change or ruling closed it. *Bugs found* leaves out 1 withdrawn observation(s), which were our error, and 1 re-coded one(s), which another entry carries.
 
@@ -653,6 +653,67 @@ disagree as recorded.
   A two-line variant checked it in seconds. That is cheap enough to do
   whenever a note reaches past its case. `history.md` already records the
   opposite case, `0e9250`, whose note covers more than its reproducer tests.
+
+## E12: logos began reading `lambda` as a binder, closing the fuzzer row E11 left with its message unchanged
+
+| | |
+| --- | --- |
+| **When** | 2026-12-04 (replay); the change landed 2026-11-20 |
+| **Kind** | positive. One disagreement row closes on a logos fix. The pull request does not cite anoieu |
+| **Ours** | `4bdbda42c0bc7861` (`FUZ0005`, bucket `0e9250`), from the differential fuzzer |
+| **Theirs** | logos [#517](https://github.com/cvc5/logos/pull/517), [`e0cdc333`](https://github.com/cvc5/logos/commit/e0cdc333ed0a9e02e0bae2018792013aacda2226) |
+| **Outcome** | 1 row closed `fixed and landed` on logos's commit, charged to logos as a disagreement. Two ethos-vs-logos rows stay open (see *Not closed*) |
+
+**What happened.** A CPC proof may state an assumption that contains a
+function written in place, as in `(Plam (lambda ((xlam Int)) xlam))`. ethos
+reads it. logos's parser did not, and refused the whole file with *"expected a
+symbol, an indexed symbol or a type ascription as the head of an
+application"*; its `docs/parser.md` said that logos "has no representation"
+for `lambda`. Logos #517, which reworked how binders and beta reduction are
+translated, also made the parser read `lambda` the way it already read
+`forall` and `exists`, and changed that sentence in `docs/parser.md` to
+"`lambda` is a binder in CPC too and is read the same way".
+
+We exported ethos at today's `main`,
+[`6a4c7d13`](https://github.com/cvc5/ethos/commit/6a4c7d13147de9268138c301781c0d45238313fa),
+and built it. For logos we exported
+[`0243b00e`](https://github.com/cvc5/logos/commit/0243b00e994acf75ed88f4e65269bb529ae639ff),
+which is `main` except for one later change that only adds string-rewrite
+proofs. We restored the Lean build that logos's CI publishes for that commit
+and built the executable on top of it. We replayed every promoted reproducer
+and used logos's flattened `install/defs/Cpc.cached.eo` at that commit as
+ethos's signature. On `0e9250` ethos still answers `correct`. logos now parses
+the file and answers `incomplete`: the assumption has no SMT-LIB translation,
+so the proof is outside the fragment its correctness theorem covers. That is
+not a refusal, and the replay reports that every checker agreed. The row's
+note also claimed `forall` and `exists` failed on the same path. The same
+refutation with either quantifier in place of `lambda` is `correct` for both
+checkers. The commit was found by reading history, not by bisecting a build.
+E11's replay at logos `cf187429` on 2026-11-17 still reproduced the refusal,
+and #517 is the one change since then to how the parser reads `lambda`.
+
+**Not closed.**
+
+- `147d8c`, a parametric datatype from a cvc5 proof: unchanged since E11.
+  ethos answers `correct` and logos `incorrect`, stuck while loading an
+  assumption. The disagreement still holds, and the recorded message is still
+  the stale one E11 describes.
+- `acb5d4`, `<=` applied to one argument: ethos still accepts it, and logos
+  still has no declaration of `<=` that takes one argument.
+
+**What we learned.**
+
+- **A partial answer is agreement, not a fix the fuzzer misses.** logos does
+  not say `correct` here; it says `incomplete`, because the term is outside
+  the fragment its theorem covers. The fuzzer counts that as agreeing with
+  ethos's `correct`, which is the right reading for this row: the row claims
+  logos refused the file, and it no longer does. A row claiming logos
+  *proved* something would need the distinction.
+- **A prebuilt checker can still meet the replay rule.** The rule asks for
+  binaries built from a named revision, not on this machine's `PATH`. logos's
+  CI now publishes its Lean build for each commit on `main`. Restoring that
+  build and compiling only the executable gave a logos from a named revision
+  in minutes instead of hours.
 
 ## How this page is maintained
 
