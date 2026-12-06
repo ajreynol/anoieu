@@ -57,9 +57,9 @@ fails when it is stale, so no closure has to remember to update it.
 | project | bugs found | landed upstream | fixed, awaiting landing | declined | intentional | ground truth elsewhere |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | cvc5 | 38 | 25 | 0 | 0 | 13 | 0 |
-| ethos | 22 | 9 | 2 | 4 | 7 | 0 |
+| ethos | 23 | 10 | 2 | 4 | 7 | 0 |
 | logos | 25 | 6 | 0 | 2 | 0 | 17 |
-| **total** | **85** | **40** | **2** | **6** | **20** | **17** |
+| **total** | **86** | **41** | **2** | **6** | **20** | **17** |
 
 Closed observations only, counted from [`bug_db/bugs.json`](../bug_db/bugs.json); do not edit by hand. A disagreement between two checkers counts against the one whose change or ruling closed it. *Bugs found* leaves out 1 withdrawn observation(s), which were our error, and 1 re-coded one(s), which another entry carries. *Ground truth elsewhere* is the verdict `not audited`: the row is against a file the project carries but does not author, such as a vendored copy, so it is settled and nobody there owes a fix.
 
@@ -714,6 +714,48 @@ and #517 is the one change since then to how the parser reads `lambda`.
   CI now publishes its Lean build for each commit on `main`. Restoring that
   build and compiling only the executable gave a logos from a named revision
   in minutes instead of hours.
+
+## E13: ethos fixed a segfault in overload resolution the day the fuzzer found it, citing anoieu
+
+| | |
+| --- | --- |
+| **When** | 2026-12-06 (replay); the change landed 2026-12-04 |
+| **Kind** | positive. A crash reproducer became an ethos regression test the same day, and the pull request cites anoieu |
+| **Ours** | `616a00f7b83e4a0a` (`FUZ0002`, bucket `crash-ethos-segfault-in-typechecker-evaluatenil-fde668`), from the fuzzer in `--mode signature` |
+| **Theirs** | ethos [#307](https://github.com/cvc5/ethos/pull/307), [`ae2dd5bd`](https://github.com/cvc5/ethos/commit/ae2dd5bd3f34ee665dbe14099b14dc4136ec9e25) |
+| **Outcome** | 1 row closed `fixed and landed` on ethos's commit |
+
+**What happened.** An operator can be declared twice under different types,
+and ethos picks between the declarations when it is applied. If the operator's
+`:right-assoc-nil` terminator depends on an implicit parameter, such as a
+bit-vector width, ethos segfaulted in `TypeChecker::evaluateNil` while choosing,
+and printed nothing. A fixed terminator, such as `or`'s `false`, did not crash.
+The fuzzer found this while we extended CPC with `bvadd`, and the reproducer
+was reduced to seven commands. Ethos #307 changed `src/state.cpp` so the
+terminator is computed from the declaration actually being applied, and added
+`tests/overload-param-nil.eo`. Its commit message reads *"Found by anoieu"*.
+
+We exported ethos at three revisions and built each one. The commit before
+#307 still segfaults on the reproducer. #307 itself and today's `main`,
+[`4387d4c6`](https://github.com/cvc5/ethos/commit/4387d4c6a757cb43ca465959bccd4c4b4a04d84a), print `correct`,
+which is also pathos-eo's answer. ethos's open issue #312 reports a related
+case, in which the terminator is computed from the wrong declaration and the
+result depends on declaration order. That issue does not cite this row, and
+nothing here is waiting on it.
+
+**What we learned.**
+
+- **A build from a `git archive` export can silently rebuild nothing.** The
+  export stamps each file with the commit's time, so unpacking a later commit
+  over an existing build leaves its sources looking older than the objects, and
+  `make` rebuilds nothing. The first build "at #307" was the earlier commit
+  again, and still crashed. That would have reported a working fix as
+  ineffective. Unpack each revision into a fresh directory, or touch the
+  changed files before rebuilding.
+- **A credit line closes a row cheaply.** *Found by anoieu* in the commit
+  message made the commit findable without bisecting.
+  [`bug_db/for-maintainers.md`](../bug_db/for-maintainers.md) now asks for that
+  line, with the finding's id.
 
 ## How this page is maintained
 

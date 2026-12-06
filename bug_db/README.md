@@ -153,6 +153,7 @@ as appropriate. All closure verdicts remove the finding from both open reports;
 | `closed_commit`, `closed_pr` | the change it closed on, where that applies. One change may close several findings |
 | `closed_by` | on a finding owned by two projects (`a+b`), the one whose change or ruling closed it; the running tally in `experience.md` counts it against that project alone |
 | `awaiting_landing` | `{project, branch, commit}` -- required by `accepted and fixed`, forbidden on anything else |
+| `ask` | on an open entry, the current question for its owner, written by a person after a replay and shown in [`inbox.md`](inbox.md). It supersedes the recorded claim where the finding has drifted. Delete it, or rewrite it, when the question changes |
 
 **A verdict is one of seven words, and the list is the whole of it.** This is the
 definition; [`anoieu_analyzer/reporting/verdicts.py`](../anoieu_analyzer/reporting/verdicts.py)

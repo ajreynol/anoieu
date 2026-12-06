@@ -50,7 +50,7 @@ ROOT = os.path.dirname(HERE)
 
 #: Rewritten whole by a generator on every run, so staleness is not a property
 #: they can have. Counting them would flatter the number.
-GENERATED = {"anoieu_analyzer/checks.md", "bug_db/corpus.md",
+GENERATED = {"anoieu_analyzer/checks.md", "bug_db/corpus.md", "bug_db/inbox.md",
              "bug_db/bugs.md", "bug_db/static-analysis.md",
              "bug_db/bugs.md"}
 

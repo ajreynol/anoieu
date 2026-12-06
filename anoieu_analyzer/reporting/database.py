@@ -231,6 +231,98 @@ def tally_markdown(db: str) -> str:
     return "\n".join(lines)
 
 
+#: How a project's own agent reproduces a finding, by producer and mode. Run
+#: from a checkout of anoieu, with binaries built from the project's `main`:
+#: a binary already on `PATH` records no revision, and one built before a fix
+#: reproduces the original outcome.
+REPRODUCE = {
+    "proof": ("ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \\\n"
+              "  python3 -m anoieu_fuzz replay --mode proof \\\n"
+              "    --signature <logos>/install/defs/Cpc.cached.eo {path}"),
+    "signature": ("ETHOS=<ethos>/build/src/ethos \\\n"
+                  "  python3 -m anoieu_fuzz replay --mode signature {path}"),
+}
+
+
+def outcome_line(outcome: dict) -> str:
+    detail = outcome.get("detail", "")
+    status = outcome.get("status", "")
+    said = status + (f", exit {outcome['exit']}" if outcome.get("exit") not in (0, None) else "")
+    return f"{outcome.get('checker', '?')} {said}" + (f" — {detail}" if detail and detail != status else "")
+
+
+def inbox_markdown(db: str) -> str:
+    """Every open finding, grouped under each project it is about.
+
+    The page an agent working inside a watched project is pointed at, through
+    `bug_db/for-maintainers.md`: what we claim, what we recorded, how to see it
+    again, and -- where a person has written one onto the row -- the current
+    question, in the entry's `ask`. A finding owned by `a+b` is listed under
+    both, because either side's change or ruling can settle it.
+    """
+    bugs = open_bugs(db)
+    repositories = {d.name: d.url.removesuffix(".git") for d in manifest()}
+    order = list(repositories)
+    owners = {side for b in bugs for side in b.get("owner", "").split("+") if side}
+    projects = order + sorted(owners - set(order))
+    lines = [
+        "# Open findings, by the project they are about", "",
+        "Generated from [bugs.json](bugs.json) by `anoieu_analyzer.reporting.database`.",
+        "It is current as of the database it was generated from, and CI fails if the two differ.",
+        "Do not edit this view by hand. **If you work in one of these projects and",
+        "were sent here, read [for-maintainers.md](for-maintainers.md) first**: it says",
+        "how to reproduce a finding against your `main`, which verdicts exist, and",
+        "where your answer goes.", "",
+        "A finding owned by two projects is a disagreement between them and is listed",
+        "under both. *Ask*, where present, is the current question, written by a",
+        "person after the latest replay; where it is absent, rule on the claim as",
+        "stated.", "",
+        "| Project | Open findings |", "| --- | ---: |",
+    ]
+    mine = {p: [b for b in bugs if p in b.get("owner", "").split("+")] for p in projects}
+    for project in projects:
+        lines.append(f"| [{project}](#{project}) | {len(mine[project])} |")
+    for project in projects:
+        lines.extend(["", f"## {project}", ""])
+        if not mine[project]:
+            lines.append("No open findings.")
+            continue
+        for bug in mine[project]:
+            code = bug.get("code", "")
+            guide = ("../anoieu_fuzz/fuzzing.md#the-codes" if code.startswith("FUZ")
+                     else "../anoieu_analyzer/checks.md#" + quote(code.lower()))
+            others = [s for s in bug.get("owner", "").split("+") if s != project]
+            title = f"### `{bug.get('id', '')}` · [{code}]({guide})"
+            if others:
+                title += " · a disagreement with " + " and ".join(others)
+            lines.extend([title, "",
+                          f"- **Claim:** {cell(bug.get('description', ''))}",
+                          f"- **Where:** {evidence(bug, repositories)}"])
+            if bug.get("found_at"):
+                lines.append(f"- **Measured at:** {cell(bug.get('owner', ''))} `{cell(bug['found_at'])}`")
+            outcomes = bug.get("outcomes") or []
+            if outcomes:
+                lines.append("- **Recorded:** " + "; ".join(cell(outcome_line(o)) for o in outcomes))
+            if bug.get("note"):
+                lines.append(f"- **Note:** {cell(bug['note'])}")
+            lines.append(f"- **First and last ingested:** {cell(bug.get('first_seen', ''))}, "
+                         f"{cell(bug.get('last_seen', ''))}")
+            if bug.get("ask"):
+                lines.extend(["", f"**Ask.** {bug['ask']}"])
+            recipe = REPRODUCE.get(bug.get("mode", "")) if bug.get("tool") == "anoieu-fuzz" else None
+            path = bug.get("where", "").rpartition(":")[0] or bug.get("where", "")
+            if recipe and path:
+                lines.extend(["", "Reproduce, from a checkout of anoieu:", "", "```bash",
+                              recipe.format(path=path), "```"])
+            elif bug.get("tool") == "anoieu":
+                lines.extend(["", "Reproduce: read the line as your `main` ships it, against "
+                              f"what [{code}]({guide}) claims."])
+            lines.append("")
+        while lines[-1] == "":
+            lines.pop()
+    return "\n".join(lines) + "\n"
+
+
 def experience_page(db: str) -> str | None:
     """`docs/experience.md` beside the database, when the database is ours.
 
@@ -258,6 +350,7 @@ def spliced(page: str, block: str) -> str:
 def reports(db: str, static_page: str | None = None) -> dict[str, str]:
     directory = os.path.dirname(db)
     out = {os.path.join(directory, "bugs.md"): markdown(db),
+           os.path.join(directory, "inbox.md"): inbox_markdown(db),
            static_page or os.path.join(directory, "static-analysis.md"): static_markdown(db)}
     page = experience_page(db)
     if page:

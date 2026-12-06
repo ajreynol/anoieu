@@ -1623,7 +1623,8 @@
       "owner": "ethos+logos",
       "seed": "final:11746",
       "source": "mutated:seed:local_ajreynol_cvc5-ai-3_test_regress_cli_regress0_datatypes_dt-param-simple-unsat.cpc",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc:2"
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc:2",
+      "ask": "Replayed 2026-12-06 against ethos `main` `4387d4c6` and logos `main` `c88e4c2d`, both built from exports: **the recorded cause is gone, and a narrower disagreement is left.** logos now reads parametric datatypes: with `(as nil (List Int))` on line 4, both checkers print `correct`. What still disagrees is the line as committed, `( nil (List Int))`, an ambiguous constructor applied to its return type without `as`. ethos prints `correct`. logos becomes stuck loading assumption 1 and prints `incorrect`, so a fresh run would bucket it as `disagreement-ethos-accept-logos-reject-error-the-checker-f34088`. The ethos user manual, *Ambiguous Functions*, says every use of an ambiguous function must use `as`, so ethos accepts a form its own manual rules out, probably because `as` is sugar for an opaque application that the bare form reaches directly. **ethos:** should the bare application be refused, or is it Eunoia that the manual should document? **logos:** if it is not Eunoia, refusing it at parse with a message is better than becoming stuck. If ethos rules that it is, read it as `as`. The row closes on whichever side's change or ruling settles it, recorded as `closed_by`."
     },
     {
       "id": "4bdbda42c0bc7861",
@@ -1701,7 +1702,8 @@
       "owner": "ethos+logos",
       "seed": "final:5101",
       "source": "feature",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc:2"
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc:2",
+      "ask": "Replayed 2026-12-06 against ethos `main` `4387d4c6` and logos `main` `c88e4c2d`, both built from exports: **unchanged.** `(<= 7)` is a `:chainable` operator applied to one argument. The ethos user manual, *Chainable*, defines that case: it reduces to the nil terminator of the combining operator, which is `and`'s `true` in CPC. So ethos is following its documentation, and the file is a valid refutation of `true` and `(not true)`. logos refuses to parse it: `no declaration of <= takes 0 indices and 1 arguments`. **logos:** support the single-argument form, or say it is out of scope. cvc5 emitted it in none of 448 harvested proofs, so `declined` with that reason is a legitimate answer. **ethos:** nothing is asked unless you read the manual differently."
     },
     {
       "id": "26af98b965618686",
@@ -1779,7 +1781,12 @@
       "owner": "ethos",
       "seed": "7:2133",
       "source": "mutated:generated",
-      "where": "tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo:2"
+      "where": "tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo:2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos #307 makes the nil terminator of an overloaded parameterized `:right-assoc-nil` operator come from the overload being applied (`src/state.cpp`), and adds `tests/overload-param-nil.eo` as a regression; its commit message reads \"Found by anoieu\". On replay the reproducer segfaults (exit 139) with ethos built at `ae2dd5bd^` and prints `correct` with ethos built at `ae2dd5bd` and at `main` `4387d4c6`, which is pathos-eo's answer, so the crash no longer reproduces and the change is #307's. Built from `git archive` exports on 2026-12-06.",
+      "closed_on": "2026-12-06",
+      "closed_commit": "ae2dd5bd3f34ee665dbe14099b14dc4136ec9e25",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/307"
     }
   ]
 }

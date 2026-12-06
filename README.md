@@ -17,6 +17,11 @@ nothing. Both are one command over a fuller interface that is still there.
 There is also an optional repository-policy check for CI in Eunoia ecosystem
 projects.
 
+**Sent here from cvc5, ethos, logos or eudaimonia to look for bugs?** Start at
+[`bug_db/for-maintainers.md`](bug_db/for-maintainers.md). It points you to
+your project's open findings, says how to reproduce them against your `main`,
+and says where your answer goes.
+
 **A clean run means only that the checks found nothing.** The analysis is
 partial, its type reasoning is shallow, and it does not establish soundness.
 The fuzzer compares behavior; agreement between checkers is not a proof of
@@ -204,6 +209,7 @@ A document lives with the thing it describes: the analyzer's documents are in
 | [`policy_check/README.md`](policy_check/README.md) | **the policy checker's contract**: versioned requirements and severities, the two adoption forms, focused tests, and the shared CI workflow |
 | [`policy_check/maintenance.md`](policy_check/maintenance.md) | **how a check is added or changed**, and which shapes of check are the expensive kind |
 | [`bug_db/README.md`](bug_db/README.md) | **the shared findings artifact**: setup, one-command updates from both producers, and what a closure may write onto an entry |
+| [`bug_db/for-maintainers.md`](bug_db/for-maintainers.md) | **the entry point for a project we watch**: where its findings are, how to reproduce one against its `main`, the verdicts, and where its answer goes |
 | [`bug_db/reporting-policy.md`](bug_db/reporting-policy.md) | **what may be said about code we do not own**: what separates a candidate published under our own name from a finding carried to its owner, what may be taken as material, and what tier each position is enforced at |
 | [`docs/experience.md`](docs/experience.md) | **every interaction we have had with the projects we watch**: one entry per episode, oldest first — a change they merged on our evidence, an ask they rejected, or a correction they put to us |
 | [`docs/maintenance.md`](docs/maintenance.md) | **the maintainer's entry point**: responsibilities, the command catalogue, the checks before handing off a change, and the open technical work |
@@ -225,6 +231,7 @@ Written by a run, and the only documents a tool may edit.
 | [`bug_db/corpus.md`](bug_db/corpus.md) | **what was measured, and what the checks reported on it**: the commits each project was restored to, and the counts taken from them. *Rewritten whole* |
 | [`bug_db/bugs.json`](bug_db/bugs.json) | **the database, and the only record of a verdict** — static findings and promoted fuzzer findings, one JSON object each. Every recording command calls [koine](https://github.com/ajreynol/koine)'s `koine_append_db`, which adds entries and updates ingestion dates while preserving existing content. **Not reconstructible**: the verdicts and hand-written notes on it exist nowhere else |
 | [`bug_db/bugs.md`](bug_db/bugs.md) | **open findings from both producers**, rendered from the JSON with evidence links; closed and won't fix findings are excluded; refreshed by recording commands and checked by CI |
+| [`bug_db/inbox.md`](bug_db/inbox.md) | **open findings grouped by the project they are about**, each with what was recorded, how to reproduce it, and the current *ask* where a person has written one. *Rewritten whole, from the database* |
 | [`bug_db/static-analysis.md`](bug_db/static-analysis.md) | **the open static subset**, regenerated and checked alongside `bugs.md`. *Rewritten whole, from the database* |
 | [`bug_db/cpc-audit.html`](bug_db/cpc-audit.html) | **a rendered report for a reader who will not clone this tree.** It restates findings from the sources above and adds none |
 
