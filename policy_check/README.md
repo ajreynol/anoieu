@@ -65,6 +65,12 @@ Within version 1:
 - Exit codes are 0 for no blocking findings, 1 for blocking findings, and 2 for
   invalid command arguments, including an unsupported contract. Unknown
   contracts are never silently treated as the latest supported version.
+  A `--root` outside a Git work tree is invalid too, and exits 2: the checks
+  enumerate committed files, so an export such as `git archive` used to pass
+  them vacuously. That is how a local run reported 0 failures on hermeneia
+  `30245e1` while its published job failed on a dead link — the discrepancy
+  stathmos's card of 2026-12-05 recorded as undetermined. Every published job
+  checks a clone, so this turns no member red.
 
 Diagnostic wording and coverage explanations can improve. Terminal text is
 for people; it is not a stable machine-readable schema. The chosen contract's
@@ -304,12 +310,16 @@ workflow at `main` with contract 1 and has no checker lock to update. Other
 dependencies can still need exact commits; remove a lock only where nothing
 else uses it.
 
-**Members on the pinned form are not behind.** Read on 2026-09-19, five repositories
-call the shared workflow and name contract 1 — epikrisis, kanon, koine, logos and
-tachyon — and four pin deliberately: aisthesis and eschaton at `154228a`,
-eudaimonia at `dc2c613`, and dokimasia through a lock its own `bump_anoieu`
-refuses to move onto a commit anoieu's CI was not green at. **That is the
-requirement working**, not a migration that has stalled.
+**Members on the pinned form are not behind, with one exception.** Read on
+2026-12-06 from each repository's workflows, eleven call the shared workflow and
+name contract 1 — epikrisis, eschaton, eunoia, hermeneia, kairos, kanon, koine,
+logos, paideia, tachyon and telos — and four pin a checker commit: aisthesis at
+`154228a` with contract 1, iogos at `662c79f`, and dokimasia through a lock its own
+`bump_anoieu` refuses to move onto a commit anoieu's CI was not green at. **That
+is the requirement working**, not a migration that has stalled. The exception is
+eudaimonia at `dc2c613`, dated 2026-08-31 and older than contract 1, so it runs
+a checker no contract describes; stathmos's card of 2026-12-05 says the same,
+and moving it to a contract-1 pin or the `@main` form is the remedy.
 
 **And a pin holds a policy's address as well as its rules**, which is the cost
 epikrisis reported in their `D5` and the reason they left the pinned form. A

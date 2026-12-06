@@ -299,6 +299,9 @@ def dependency_layouts() -> int:
 
 def policy_contract() -> int:
     """Latest implementations must keep the published contract and reject unknown ones."""
+    import shutil  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+
     from policy_check import checker as policy_check  # noqa: PLC0415
 
     failures = 0
@@ -338,6 +341,19 @@ def policy_contract() -> int:
         got = subprocess.run([sys.executable, checker, *args], capture_output=True, text=True)
         expect(f"invalid policy CLI input is refused: {' '.join(args)}",
                got.returncode == 2 and not got.stdout, got.stderr)
+    # An export has the files and not the index, and every enumerating check
+    # read it as empty: stathmos's 0 against hermeneia's hosted 1.
+    export = tempfile.mkdtemp(prefix="policy-export-")
+    try:
+        open(os.path.join(export, "README.md"), "w").write(
+            "# x\n\n[dead](docs/missing.md)\n")
+        got = subprocess.run([sys.executable, checker, "--root", export],
+                             capture_output=True, text=True)
+        expect("a tree outside Git is refused rather than passed",
+               got.returncode == 2 and not got.stdout and "Git work tree" in got.stderr,
+               f"exit {got.returncode}: {got.stdout}{got.stderr}")
+    finally:
+        shutil.rmtree(export, ignore_errors=True)
     got = subprocess.run([sys.executable, checker, "--policy-version", "1", "--coverage"],
                          capture_output=True, text=True)
     expect("coverage identifies the selected contract",

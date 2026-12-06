@@ -65,6 +65,10 @@ OTHERS = ("cvc5", "ethos", "logos", "eudaimonia", "dokimasia", "koine",
           # Repositories in the register that this list had not caught up with,
           # added 2026-09-19: eunoia and paideia are members, iogos an associate.
           "eunoia", "paideia", "iogos",
+          # added 2026-12-06 from stathmos's card of 2026-12-05: members
+          # hermeneia, kairos and telos, the candidate pathos, and tachyon's
+          # child metagraphe, which now writes through koine's database manager.
+          "hermeneia", "kairos", "telos", "pathos", "metagraphe",
           "inspect.software")
 
 DATE = re.compile(r"\b20\d{2}-[01]\d-[0-3]\d\b")

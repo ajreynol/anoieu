@@ -194,6 +194,16 @@ def version() -> str:
     return out.stdout.strip() or "unknown"
 
 
+def in_work_tree() -> bool:
+    """Whether `tracked` can answer for ROOT at all; see `main`."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-inside-work-tree"],
+                             capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return out.returncode == 0 and out.stdout.strip() == "true"
+
+
 def tracked(pattern: str) -> list[str]:
     out = subprocess.run(["git", "-C", ROOT, "ls-files", pattern],
                          capture_output=True, text=True).stdout
@@ -1486,6 +1496,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not os.path.isdir(ROOT):
         ap.error(f"repository directory does not exist: {ROOT}")
+    # **A tree Git does not know is refused, not passed.** Every check that
+    # enumerates documents does it through `git ls-files`, which answers an
+    # export with nothing, and a check over nothing passes. stathmos ran this
+    # checker on a `git archive` of hermeneia `30245e1`, got 0 failures where
+    # the published job had a dead link, and graded the hosted failure's cause
+    # undetermined. An answer we cannot give is a usage error, never a verdict.
+    if not in_work_tree():
+        ap.error(f"not inside a Git work tree: {ROOT} -- the checks enumerate "
+                 "committed files, and an export (for instance `git archive`) "
+                 "would pass them vacuously; check a clone instead")
     print(f"-- {CHECKER_REPO} {version()} policy contract {args.policy_version} checking {ROOT}")
     # **What the published job sees is the committed tree, and this does not.**
     # kanon's `policy` job passed while a local run of the same checker failed,

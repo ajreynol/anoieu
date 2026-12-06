@@ -152,7 +152,11 @@ TALLY_VERDICTS = (
     ("accepted and fixed", "fixed, awaiting landing"),
     ("declined", "declined"),
     ("intentional", "intentional"),
-    ("not audited", "not audited"),
+    # Headed by what the verdict means rather than its name: "not audited"
+    # read as a backlog, and stathmos's 2026-12-05 card advised auditing the
+    # seventeen logos rows it counts -- rows that are settled, and settled as
+    # not that project's to fix.
+    ("not audited", "ground truth elsewhere"),
 )
 #: Verdicts that say the observation was not a separate bug after all, so they
 #: are counted beside the table rather than as bugs found.
@@ -219,7 +223,10 @@ def tally_markdown(db: str) -> str:
         "do not edit by hand. A disagreement between two checkers counts against the one "
         "whose change or ruling closed it. *Bugs found* leaves out "
         f"{uncounted['withdrawn']} withdrawn observation(s), which were our error, and "
-        f"{uncounted['re-coded']} re-coded one(s), which another entry carries.",
+        f"{uncounted['re-coded']} re-coded one(s), which another entry carries. "
+        "*Ground truth elsewhere* is the verdict `not audited`: the row is against a file "
+        "the project carries but does not author, such as a vendored copy, so it is "
+        "settled and nobody there owes a fix.",
         "", TALLY_END])
     return "\n".join(lines)
 
