@@ -196,19 +196,20 @@ tip still reports the manifest's ref**, because then it is the one that moved.
 
 ## Outstanding, and it is a person's
 
-**Seven ethos closures are ready to move from `accepted and fixed` to `fixed and
-landed`.** They were closed against the branch `anoieu-findings` at `292201c2`;
-that work landed on ethos `main` on 2026-09-18, squashed, as
-[#241](https://github.com/cvc5/ethos/pull/241) / `39f2f90c`. Confirm and move
-them with:
+**Two ethos closures are still owed a landing.** Both `EO0071` rows,
+`584eda1d79a64b2c` and `59e8abdd4478092d`, were closed against the branch
+`anoieu-0919` at `8d8e0288`, which is not on ethos `main` as of 2026-12-06.
+Ask the audit again once it lands:
 
 ```bash
 python3 -m anoieu_analyzer.reporting.verdicts --check --repo ethos=/path/to/ethos
 ```
 
-which now names the commit that carries the change. **Replacing an entry's
-`awaiting_landing` with the commit that landed it is a person's**, which is why
-this is a note rather than a diff — see [Closure](../bug_db/README.md#closure).
+which names the commit that carries the change. **Replacing an entry's
+`awaiting_landing` with the commit that landed it is a person's** — see
+[Closure](../bug_db/README.md#closure). The seven `anoieu-findings` closures this
+section used to list moved to `fixed and landed` at #241 / `39f2f90c` on
+2026-12-06, after the audit confirmed them, and on the owner's say-so.
 
 ## The open technical work
 

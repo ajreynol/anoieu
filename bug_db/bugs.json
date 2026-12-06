@@ -658,18 +658,15 @@
       "description": "rule `symm` takes 0 argument(s), and its docstring lists 1",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: the docstring headed a premise `; args:`, changed to `; premises:`. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: the docstring headed a premise `; args:`, changed to `; premises:`. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "DOC0011",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/Uf-rules.eo:25"
+      "where": "tests/Uf-rules.eo:25",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "d0b325c24c13892a",
@@ -678,18 +675,15 @@
       "description": "rule `symm` has no args, and its docstring documents one",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: settled by the same one-line change as `b742c6d3a4fa9d74`, which is why both rows close together. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: settled by the same one-line change as `b742c6d3a4fa9d74`, which is why both rows close together. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "DOC0012",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/Uf-rules.eo:25"
+      "where": "tests/Uf-rules.eo:25",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "7f3eb81581c1f0a1",
@@ -810,18 +804,15 @@
       "description": "`<` is marked `:right-assoc`, so its second argument and its return type must agree",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: `:right-assoc` cannot fold on a relation typed `(-> Int Int Bool)`, and the attribute is removed. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: `:right-assoc` cannot fold on a relation typed `(-> Int Int Bool)`, and the attribute is removed. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "EO0040",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/match-simple.eo:11"
+      "where": "tests/match-simple.eo:11",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "5c38f46b13406872",
@@ -830,18 +821,15 @@
       "description": "this case of `isPermutation` can never be reached",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: the case is shadowed by the one above it and is deleted. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: the case is shadowed by the one above it and is deleted. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "EO0052",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/naive-nary.eo:182"
+      "where": "tests/naive-nary.eo:182",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "584eda1d79a64b2c",
@@ -909,14 +897,9 @@
       "description": "ethos crash: terminate called after throwing an instance of 'std::length_error'",
       "first_seen": "2026-09-17",
       "last_seen": "2026-09-19",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
       "bucket": "crash-ethos-terminate-called-after-throwing-an-instance--fd1900",
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: `(->)` is refused in the parser before a term is built, so the message carries a position; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: `(->)` is refused in the parser before a term is built, so the message carries a position; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "FUZ0002",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "crash",
@@ -936,7 +919,9 @@
       "owner": "ethos",
       "seed": "big:1568",
       "source": "mutated:seed:reference-query-commands.eo",
-      "where": "tests/fuzz/crash-ethos-terminate-called-after-throwing-an-instance--fd1900/case.eo:2"
+      "where": "tests/fuzz/crash-ethos-terminate-called-after-throwing-an-instance--fd1900/case.eo:2",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "4de9bb965fa0c04b",
@@ -1064,14 +1049,9 @@
       "description": "ethos unexplained: Fatal failure within bool ethos::State::includeFile(const std::string&, bool, bool, const ethos::Expr&) at <path>:N",
       "first_seen": "2026-09-17",
       "last_seen": "2026-09-19",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
       "bucket": "unexplained-ethos-fatal-failure-within-bool-ethos-state--b5e93f",
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: the unclosed `assume-push` now reports through the lexer's `parseError` with a position; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: the unclosed `assume-push` now reports through the lexer's `parseError` with a position; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "FUZ0003",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "unexplained",
@@ -1091,7 +1071,9 @@
       "owner": "ethos",
       "seed": "big:377",
       "source": "mutated:seed:segfault-98.eo",
-      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-bool-ethos-state--b5e93f/case.eo:2"
+      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-bool-ethos-state--b5e93f/case.eo:2",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "f419f6265e79b94b",
@@ -1100,14 +1082,9 @@
       "description": "ethos unexplained: Fatal failure within void ethos::TypeChecker::setLiteralTypeRule(ethos::Kind, const ethos::Expr&) at <path>:N",
       "first_seen": "2026-09-17",
       "last_seen": "2026-09-19",
-      "awaiting_landing": {
-        "project": "ethos",
-        "branch": "anoieu-findings",
-        "commit": "292201c2"
-      },
       "bucket": "unexplained-ethos-fatal-failure-within-void-ethos-typech-597a94",
-      "closed_verdict": "accepted and fixed",
-      "closed_why": "ethos: a repeated `declare-consts` now returns a failure through `CmdParser` with a position, instead of `EO_FATAL`; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. awaiting landing: ethos anoieu-findings 292201c2",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos: a repeated `declare-consts` now returns a failure through `CmdParser` with a position, instead of `EO_FATAL`; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "FUZ0003",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "unexplained",
@@ -1127,7 +1104,9 @@
       "owner": "ethos",
       "seed": "big:288",
       "source": "generated",
-      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-void-ethos-typech-597a94/case.eo:2"
+      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-void-ethos-typech-597a94/case.eo:2",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
     },
     {
       "id": "dd90590c7cc85916",

@@ -57,9 +57,9 @@ fails when it is stale, so no closure has to remember to update it.
 | project | bugs found | landed upstream | fixed, awaiting landing | declined | intentional | ground truth elsewhere |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | cvc5 | 38 | 25 | 0 | 0 | 13 | 0 |
-| ethos | 22 | 2 | 9 | 4 | 7 | 0 |
+| ethos | 22 | 9 | 2 | 4 | 7 | 0 |
 | logos | 25 | 6 | 0 | 2 | 0 | 17 |
-| **total** | **85** | **33** | **9** | **6** | **20** | **17** |
+| **total** | **85** | **40** | **2** | **6** | **20** | **17** |
 
 Closed observations only, counted from [`bug_db/bugs.json`](../bug_db/bugs.json); do not edit by hand. A disagreement between two checkers counts against the one whose change or ruling closed it. *Bugs found* leaves out 1 withdrawn observation(s), which were our error, and 1 re-coded one(s), which another entry carries. *Ground truth elsewhere* is the verdict `not audited`: the row is against a file the project carries but does not author, such as a vendored copy, so it is settled and nobody there owes a fix.
 
@@ -139,7 +139,7 @@ and the first sends somebody to read a file they cannot change.
 | **Kind** | positive — seven observations closed, from both producers, citing us |
 | **Ours** | `b742c6d3a4fa9d74` (`DOC0011`), `d0b325c24c13892a` (`DOC0012`), `b4b49bbcd0bffd3a` (`EO0040`), `5c38f46b13406872` (`EO0052`) from the analyzer; `147433b3e48ae9d6` (`FUZ0002`) and `918dbdb5f068f46c`, `f419f6265e79b94b` (`FUZ0003`) from the fuzzer |
 | **Theirs** | ethos [#241](https://github.com/cvc5/ethos/pull/241), [`39f2f90c`](https://github.com/cvc5/ethos/commit/39f2f90c0c93b7b71e327c3c8e524b9da039d45b), whose body reads *"Reported in an initial sweep by https://github.com/ajreynol/anoieu"* |
-| **Outcome** | landed on `main`. The database still records all seven as `accepted and fixed` against the branch; moving them to `fixed and landed` is a person's |
+| **Outcome** | landed on `main`. All seven were recorded `accepted and fixed` against the branch until 2026-12-06, when the landing audit confirmed them against ethos `main` and they moved to `fixed and landed` at `39f2f90c` |
 
 **What happened.** The static half was three kinds of wrong in a signature:
 `symm`'s docstring headed a premise `; args:`, which made the documented and the

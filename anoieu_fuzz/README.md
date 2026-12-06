@@ -68,8 +68,9 @@ are different claims and only the second is worth somebody's afternoon.
 error paths that reached no `Error: <file>:<line>` — on ethos's `anoieu-findings`
 branch at `292201c2`, read 2026-09-17. They are closed here **before the change
 has landed**, which is a debt rather than a result:
-[`verdicts.py`](../anoieu_analyzer/reporting/verdicts.py) is the audit that reads it back, and it
-answers *not yet* for all three. What closes a row is in
+[`verdicts.py`](../anoieu_analyzer/reporting/verdicts.py) is the audit that reads it back. The
+debt is paid: the branch landed on ethos `main` as #241 / `39f2f90c`, and on
+2026-12-06 the audit confirmed it and all three moved to `fixed and landed`. What closes a row is in
 [Closure](../bug_db/README.md#closure).
 
 ## Running it
