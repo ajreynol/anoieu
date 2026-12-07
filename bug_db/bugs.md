@@ -15,7 +15,7 @@ committed reproducers.
 | Producer | Open findings |
 | --- | ---: |
 | [Static analyzer](#static-analyzer) | 1 |
-| [Fuzzer](#fuzzer) | 2 |
+| [Fuzzer](#fuzzer) | 6 |
 
 ## Static analyzer
 
@@ -29,3 +29,7 @@ committed reproducers.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 48d0d19946863a67 | [FUZ0005](../anoieu_fuzz/fuzzing.md#the-codes) | ethos+logos | ethos accepted what logos refused: Error parsing proof: Error: parametric datatype List (...) is not supported | open | [tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc:2](../tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc#L2) | 2026-09-22 | 2026-09-22 |
 | 893a71805a2c431d | [FUZ0005](../anoieu_fuzz/fuzzing.md#the-codes) | ethos+logos | ethos accepted what logos refused: Error parsing proof: Error: no declaration of &lt;= takes N indices and N arguments | open | [tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc:2](../tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc#L2) | 2026-09-22 | 2026-09-22 |
+| 598b1643912a9681 | [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes) | pathos | pathos accepted what ethos, logos refused: Error: &lt;path&gt;:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab | open | [tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc#L2) | 2026-12-07 | 2026-12-07 |
+| 0219650be8a673a7 | [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes) | logos | logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expected SMT-LIBv2 symbol, got \`\_\` (INTEGER\_LITERAL). | open | [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc#L2) | 2026-12-07 | 2026-12-07 |
+| ba6632880909e665 | [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes) | logos | logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expression of unexpected type: | open | [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc#L2) | 2026-12-07 | 2026-12-07 |
+| c03c02eb87755eac | [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes) | logos | logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expected rule in step | open | [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc#L2) | 2026-12-07 | 2026-12-07 |

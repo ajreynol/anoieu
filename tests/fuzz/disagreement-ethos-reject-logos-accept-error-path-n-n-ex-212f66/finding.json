@@ -1,0 +1,30 @@
+{
+ "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66",
+ "code": "FUZ0001",
+ "commands": 4,
+ "kind": "overaccept",
+ "mode": "proof",
+ "note": "logos accepts a term that is not a sort as the type of declare-const: and, 1, (and true true). ethos refuses (Expression of unexpected type ... Expected: Type). When the constant is used, logos gets stuck rather than answering correct, so this is parser leniency, not a wrong verdict. Found at ethos 7f54a565, logos c2db72a1",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Expression of unexpected type:",
+   "exit": -6,
+   "seconds": 0.089,
+   "status": "rejected"
+  },
+  {
+   "checker": "logos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.005,
+   "status": "correct"
+  }
+ ],
+ "owner": "logos",
+ "seed": "hand-written:logos-term-sort",
+ "source": "probe",
+ "summary": "logos accepted what ethos refused: Error: <path>:N.N: Expression of unexpected type:"
+}

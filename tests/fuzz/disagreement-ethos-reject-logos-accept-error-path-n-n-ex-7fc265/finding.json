@@ -1,0 +1,30 @@
+{
+ "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265",
+ "code": "FUZ0001",
+ "commands": 3,
+ "kind": "overaccept",
+ "mode": "proof",
+ "note": "logos takes a literal (7, \"a\", #b1) as the id of an assume or step and refers to it in :premises; ethos refuses the token. Every other name position in logos (declare-const, declare-sort, define, binders, parameters) now refuses a literal with 'expected a symbol', so this looks like the residue of the 7cc7d4 fix. Found at ethos 7f54a565, logos c2db72a1",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Expected SMT-LIBv2 symbol, got `_` (INTEGER_LITERAL).",
+   "exit": -6,
+   "seconds": 0.092,
+   "status": "rejected"
+  },
+  {
+   "checker": "logos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.014,
+   "status": "correct"
+  }
+ ],
+ "owner": "logos",
+ "seed": "hand-written:logos-literal-id",
+ "source": "probe",
+ "summary": "logos accepted what ethos refused: Error: <path>:N.N: Expected SMT-LIBv2 symbol, got `_` (INTEGER_LITERAL)."
+}

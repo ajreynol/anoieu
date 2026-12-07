@@ -16,8 +16,9 @@ stated.
 | --- | ---: |
 | [cvc5](#cvc5) | 1 |
 | [ethos](#ethos) | 2 |
-| [logos](#logos) | 2 |
+| [logos](#logos) | 5 |
 | [eudaimonia](#eudaimonia) | 0 |
+| [pathos](#pathos) | 1 |
 
 ## cvc5
 
@@ -106,6 +107,72 @@ ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
     --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc
 ```
 
+### `0219650be8a673a7` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
+
+- **Claim:** logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expected SMT-LIBv2 symbol, got \`\_\` (INTEGER\_LITERAL).
+- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc#L2)
+- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Expected SMT-LIBv2 symbol, got \`\_\` (INTEGER\_LITERAL).; logos correct
+- **Note:** logos takes a literal (7, "a", #b1) as the id of an assume or step and refers to it in :premises; ethos refuses the token. Every other name position in logos (declare-const, declare-sort, define, binders, parameters) now refuses a literal with 'expected a symbol', so this looks like the residue of the 7cc7d4 fix. Found at ethos 7f54a565, logos c2db72a1
+- **First and last ingested:** 2026-12-07, 2026-12-07
+
+Reproduce, from a checkout of anoieu:
+
+```bash
+ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
+  python3 -m anoieu_fuzz replay --mode proof \
+    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc
+```
+
+### `ba6632880909e665` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
+
+- **Claim:** logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expression of unexpected type:
+- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc#L2)
+- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Expression of unexpected type:; logos correct
+- **Note:** logos accepts a term that is not a sort as the type of declare-const: and, 1, (and true true). ethos refuses (Expression of unexpected type ... Expected: Type). When the constant is used, logos gets stuck rather than answering correct, so this is parser leniency, not a wrong verdict. Found at ethos 7f54a565, logos c2db72a1
+- **First and last ingested:** 2026-12-07, 2026-12-07
+
+Reproduce, from a checkout of anoieu:
+
+```bash
+ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
+  python3 -m anoieu_fuzz replay --mode proof \
+    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc
+```
+
+### `c03c02eb87755eac` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
+
+- **Claim:** logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expected rule in step
+- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc#L2)
+- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Expected rule in step; logos correct
+- **Note:** logos reads the attributes of a step in any order and repeated: :premises before :rule, :args before :premises, and a second :premises or :args are all accepted; ethos reads :rule, :premises, :args once each in that order and refuses otherwise. logos's parser documentation does not mention it. Found at ethos 7f54a565, logos c2db72a1
+- **First and last ingested:** 2026-12-07, 2026-12-07
+
+Reproduce, from a checkout of anoieu:
+
+```bash
+ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
+  python3 -m anoieu_fuzz replay --mode proof \
+    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc
+```
+
 ## eudaimonia
 
 No open findings.
+
+## pathos
+
+### `598b1643912a9681` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
+
+- **Claim:** pathos accepted what ethos, logos refused: Error: &lt;path&gt;:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab
+- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc#L2)
+- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab; logos rejected, exit 1 — Error parsing proof: Error: the string literal "a	b" contains the character with code N, which has to be written as an escape sequence such as \\u{N}; pathos correct
+- **Note:** pathos reads a raw tab, line feed or byte from 128 up (e.g. é) in a string literal; ethos (since #309) and logos (since #555, c88e4c2d, the revision pathos pins) refuse it. pathos's CPC documentation (keep\_all\_chars) says it keeps these characters because logos does, which logos no longer does. Found at ethos 7f54a565, logos c2db72a1, pathos b0c4527
+- **First and last ingested:** 2026-12-07, 2026-12-07
+
+Reproduce, from a checkout of anoieu:
+
+```bash
+ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
+  python3 -m anoieu_fuzz replay --mode proof \
+    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc
+```

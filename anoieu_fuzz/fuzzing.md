@@ -637,6 +637,42 @@ The runs also turned up a second ethos segfault, which is promoted under
 [`bugs.json`](../bug_db/bugs.json). pathos-eo handles every variant of it
 without crashing.
 
+### A second round, aimed at the parsers
+
+On 2026-12-07 the five ran again. The revisions were ethos `7f54a565`, which is
+#315 and keeps `eo::` symbols, `program`, `declare-rule` and
+`declare-parameterized-const` out of proofs; logos `c2db72a1`; pathos and
+pathos-eo `b0c4527`; and kairos `ddcebdb`. The run had 8,000 proof cases,
+one run of them also checking reformatted copies, and 5,000 signature
+cases, ethos against pathos-eo. About 140 probes were written by hand, for
+literals, string escapes, symbols, `as`, `_` and step attributes. The signature
+cases found no differences, no reformatted copy changed a verdict, and no checker
+crashed. All five read seventeen awkward escapes, checked through `str.len`, the
+same way.
+
+Four reproducers are promoted. The cases were written by hand and judged by the
+fuzzer's oracle:
+
+| owner | reproducer | what happens |
+| --- | --- | --- |
+| pathos | a raw tab in a string literal | pathos checks it. ethos and logos refuse it, logos since #555, the revision pathos pins. The same holds for a line feed and for `é` |
+| logos | `(assume 7 true)` | logos takes a literal as an assume or step id. Every other name position in logos now refuses one |
+| logos | `(declare-const c and)` | logos takes a term that is not a sort as a type. It gets stuck once the constant is used |
+| logos | `:premises` before `:rule` | logos reads a step's attributes in any order, and accepts repeated ones |
+
+Not promoted, because each side documents its own reading:
+
+- logos reads `(_ extract 1 0)` in a proof as an indexed operator. Ethos's manual
+  reads `_` in a proof as higher-order application. So ethos refuses logos's own
+  `test-indexed-op.cpc` and `test-ho-apply.cpc`. cvc5 prints `(extract 1 0 x)`.
+- `as` on a symbol that is not ambiguous, such as `(as x Int)`. Ethos #278
+  accepts it and logos refuses it. pathos follows ethos without listing this
+  among its differences from logos.
+
+pathos-eo, and pathos for `eo::` symbols and for `a:b`, accept what ethos #315
+now refuses. pathos pins an ethos from before #315, so that is lag rather than a
+finding.
+
 ## Running it in CI
 
 Not on push. A fuzzer that fails a build finds a new bug and turns somebody's

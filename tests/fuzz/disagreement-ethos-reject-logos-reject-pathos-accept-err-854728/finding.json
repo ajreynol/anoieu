@@ -1,0 +1,38 @@
+{
+ "bucket": "disagreement-ethos-reject-logos-reject-pathos-accept-err-854728",
+ "code": "FUZ0001",
+ "commands": 4,
+ "kind": "overaccept",
+ "mode": "proof",
+ "note": "pathos reads a raw tab, line feed or byte from 128 up (e.g. \u00e9) in a string literal; ethos (since #309) and logos (since #555, c88e4c2d, the revision pathos pins) refuse it. pathos's CPC documentation (keep_all_chars) says it keeps these characters because logos does, which logos no longer does. Found at ethos 7f54a565, logos c2db72a1, pathos b0c4527",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab",
+   "exit": -6,
+   "seconds": 0.126,
+   "status": "rejected"
+  },
+  {
+   "checker": "logos",
+   "coarse": "reject",
+   "detail": "Error parsing proof: Error: the string literal \"a\tb\" contains the character with code N, which has to be written as an escape sequence such as \\u{N}",
+   "exit": 1,
+   "seconds": 0.007,
+   "status": "rejected"
+  },
+  {
+   "checker": "pathos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.009,
+   "status": "correct"
+  }
+ ],
+ "owner": "pathos",
+ "seed": "hand-written:pathos-raw-tab",
+ "source": "probe",
+ "summary": "pathos accepted what ethos, logos refused: Error: <path>:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab"
+}

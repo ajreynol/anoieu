@@ -54,7 +54,10 @@ datatypes and binders, both of which cvc5 emits. Run against the CPC checkers
 pathos, pathos-eo and kairos, with ethos and logos alongside, it found nothing
 against the three ([what was run](fuzzing.md#against-the-cpc-checkers-pathos-pathos-eo-and-kairos)). It did find a second ethos **segfault**: an operator whose
 `:right-assoc-nil` depends on its width, redeclared under another type and then
-applied. Fifteen reproducers are under
+applied. A second round, aimed at the parsers, found pathos reading raw control
+and non-ASCII characters in a string literal that ethos and logos refuse, and
+logos accepting a literal as a step id, a term as a sort, and step attributes
+in any order. Nineteen reproducers are under
 [`../tests/fuzz/`](../tests/fuzz), and each is verified against a real build on
 every push.
 

@@ -1,0 +1,5 @@
+; anoieu-fuzz proof case, seed hand-written:pathos-raw-tab (probe)
+(declare-const x String)
+(assume @a (= x "a	b"))
+(assume @b (not (= x "a	b")))
+(step @s false :rule contra :premises (@a @b))

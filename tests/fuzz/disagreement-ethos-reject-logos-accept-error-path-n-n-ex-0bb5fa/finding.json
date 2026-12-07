@@ -1,0 +1,30 @@
+{
+ "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa",
+ "code": "FUZ0001",
+ "commands": 3,
+ "kind": "overaccept",
+ "mode": "proof",
+ "note": "logos reads the attributes of a step in any order and repeated: :premises before :rule, :args before :premises, and a second :premises or :args are all accepted; ethos reads :rule, :premises, :args once each in that order and refuses otherwise. logos's parser documentation does not mention it. Found at ethos 7f54a565, logos c2db72a1",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Expected rule in step",
+   "exit": -6,
+   "seconds": 0.092,
+   "status": "rejected"
+  },
+  {
+   "checker": "logos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.004,
+   "status": "correct"
+  }
+ ],
+ "owner": "logos",
+ "seed": "hand-written:logos-attr-order",
+ "source": "probe",
+ "summary": "logos accepted what ethos refused: Error: <path>:N.N: Expected rule in step"
+}

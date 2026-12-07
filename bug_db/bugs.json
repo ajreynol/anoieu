@@ -527,7 +527,7 @@
       "closed_why": "The commit changed both programs from :signature ((Seq T)) Int to :signature ((Seq T)) Bool in proofs/eo/cpc/programs/Strings.eo; re-reading it on cvc5 main at dbf176dfb71b, $is_seq_const_rec declares Bool at line 43 and $is_seq_const at line 56, so the Bool-returning case this observation names no longer disagrees with its program's declared return type.",
       "code": "EO0064",
       "found_at": "aee8742",
-      "notes": "reopened \u2014 the *fixed upstream* verdict was wrong: the program still declares `Int` at `622a50a3`, the commit it was reported against, and at the pinned `aee874240419`. Caught by logos",
+      "notes": "reopened — the *fixed upstream* verdict was wrong: the program still declares `Int` at `622a50a3`, the commit it was reported against, and at the pinned `aee874240419`. Caught by logos",
       "owner": "cvc5",
       "where": "proofs/eo/cpc/programs/Strings.eo:46"
     },
@@ -545,7 +545,7 @@
       "closed_why": "The commit changed both programs from :signature ((Seq T)) Int to :signature ((Seq T)) Bool in proofs/eo/cpc/programs/Strings.eo; re-reading it on cvc5 main at dbf176dfb71b, $is_seq_const_rec declares Bool at line 43 and $is_seq_const at line 56, so the Bool-returning case this observation names no longer disagrees with its program's declared return type.",
       "code": "EO0064",
       "found_at": "aee8742",
-      "notes": "reopened \u2014 the *fixed upstream* verdict was wrong: the program still declares `Int` at `622a50a3`, the commit it was reported against, and at the pinned `aee874240419`. Caught by logos",
+      "notes": "reopened — the *fixed upstream* verdict was wrong: the program still declares `Int` at `622a50a3`, the commit it was reported against, and at the pinned `aee874240419`. Caught by logos",
       "owner": "cvc5",
       "where": "proofs/eo/cpc/programs/Strings.eo:47"
     },
@@ -563,7 +563,7 @@
       "closed_why": "The commit changed both programs from :signature ((Seq T)) Int to :signature ((Seq T)) Bool in proofs/eo/cpc/programs/Strings.eo; re-reading it on cvc5 main at dbf176dfb71b, $is_seq_const_rec declares Bool at line 43 and $is_seq_const at line 56, so the Bool-returning case this observation names no longer disagrees with its program's declared return type.",
       "code": "EO0064",
       "found_at": "aee8742",
-      "notes": "reopened \u2014 the *fixed upstream* verdict was wrong: the program still declares `Int` at `622a50a3`, the commit it was reported against, and at the pinned `aee874240419`. Caught by logos",
+      "notes": "reopened — the *fixed upstream* verdict was wrong: the program still declares `Int` at `622a50a3`, the commit it was reported against, and at the pinned `aee874240419`. Caught by logos",
       "owner": "cvc5",
       "where": "proofs/eo/cpc/programs/Strings.eo:58"
     },
@@ -658,15 +658,15 @@
       "description": "rule `symm` takes 0 argument(s), and its docstring lists 1",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: the docstring headed a premise `; args:`, changed to `; premises:`. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "DOC0011",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/Uf-rules.eo:25",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/Uf-rules.eo:25"
     },
     {
       "id": "d0b325c24c13892a",
@@ -675,15 +675,15 @@
       "description": "rule `symm` has no args, and its docstring documents one",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: settled by the same one-line change as `b742c6d3a4fa9d74`, which is why both rows close together. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "DOC0012",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/Uf-rules.eo:25",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/Uf-rules.eo:25"
     },
     {
       "id": "7f3eb81581c1f0a1",
@@ -804,15 +804,15 @@
       "description": "`<` is marked `:right-assoc`, so its second argument and its return type must agree",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: `:right-assoc` cannot fold on a relation typed `(-> Int Int Bool)`, and the attribute is removed. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "EO0040",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/match-simple.eo:11",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/match-simple.eo:11"
     },
     {
       "id": "5c38f46b13406872",
@@ -821,15 +821,15 @@
       "description": "this case of `isPermutation` can never be reached",
       "first_seen": "2026-09-16",
       "last_seen": "2026-09-16",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: the case is shadowed by the one above it and is deleted. Verified here at the pinned commits: the fix clears the row and the unfixed file still reports it. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "EO0052",
       "found_at": "6beeb8e6",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos",
-      "where": "tests/naive-nary.eo:182",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/naive-nary.eo:182"
     },
     {
       "id": "584eda1d79a64b2c",
@@ -898,6 +898,8 @@
       "first_seen": "2026-09-17",
       "last_seen": "2026-09-19",
       "bucket": "crash-ethos-terminate-called-after-throwing-an-instance--fd1900",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: `(->)` is refused in the parser before a term is built, so the message carries a position; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "FUZ0002",
@@ -919,9 +921,7 @@
       "owner": "ethos",
       "seed": "big:1568",
       "source": "mutated:seed:reference-query-commands.eo",
-      "where": "tests/fuzz/crash-ethos-terminate-called-after-throwing-an-instance--fd1900/case.eo:2",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/fuzz/crash-ethos-terminate-called-after-throwing-an-instance--fd1900/case.eo:2"
     },
     {
       "id": "4de9bb965fa0c04b",
@@ -1050,6 +1050,8 @@
       "first_seen": "2026-09-17",
       "last_seen": "2026-09-19",
       "bucket": "unexplained-ethos-fatal-failure-within-bool-ethos-state--b5e93f",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: the unclosed `assume-push` now reports through the lexer's `parseError` with a position; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "FUZ0003",
@@ -1071,9 +1073,7 @@
       "owner": "ethos",
       "seed": "big:377",
       "source": "mutated:seed:segfault-98.eo",
-      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-bool-ethos-state--b5e93f/case.eo:2",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-bool-ethos-state--b5e93f/case.eo:2"
     },
     {
       "id": "f419f6265e79b94b",
@@ -1083,6 +1083,8 @@
       "first_seen": "2026-09-17",
       "last_seen": "2026-09-19",
       "bucket": "unexplained-ethos-fatal-failure-within-void-ethos-typech-597a94",
+      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/241",
       "closed_verdict": "fixed and landed",
       "closed_why": "ethos: a repeated `declare-consts` now returns a failure through `CmdParser` with a position, instead of `EO_FATAL`; regression added. `anoieu_fuzz verify` moves the reproducer from `abnormal` to `reject`, and the positioned `Error:` it now prints is introduced by that commit and absent from `main` -- so it stopped reproducing for the reason on the row. Closed against `anoieu-findings` at `292201c2`; that work landed on ethos `main` on 2026-09-18, squashed, as #241, confirmed on 2026-12-06 by `python3 -m anoieu_analyzer.reporting.verdicts --check` against ethos `main` at `4387d4c6`.",
       "code": "FUZ0003",
@@ -1104,9 +1106,7 @@
       "owner": "ethos",
       "seed": "big:288",
       "source": "generated",
-      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-void-ethos-typech-597a94/case.eo:2",
-      "closed_commit": "39f2f90c0c93b7b71e327c3c8e524b9da039d45b",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/241"
+      "where": "tests/fuzz/unexplained-ethos-fatal-failure-within-void-ethos-typech-597a94/case.eo:2"
     },
     {
       "id": "dd90590c7cc85916",
@@ -1341,7 +1341,7 @@
       "last_seen": "2026-08-31",
       "bucket": "disagreement-ethos-accept-logos-reject-error-parsing-pro-78c094",
       "closed_verdict": "re-coded",
-      "closed_why": "`FUZ0005` \u2014 the fuzzer now separates the two directions of a disagreement; the same reproducer is `4de9bb965fa0c04b`",
+      "closed_why": "`FUZ0005` — the fuzzer now separates the two directions of a disagreement; the same reproducer is `4de9bb965fa0c04b`",
       "code": "FUZ0001",
       "migrated_from": "docs/reports/closed-findings.md, migrated 2026-09-19",
       "owner": "ethos+logos",
@@ -1430,6 +1430,11 @@
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
       "bucket": "crash-ethos-af49e1",
+      "closed_commit": "087854695143b3cb085415f1c642b8763419668e",
+      "closed_on": "2026-10-06",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/245",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "`(declare-const y (_))` no longer crashes ethos: `src/expr_parser.cpp` line 339 on ethos `main` raises the parse error \"Expected an operator for _\", and `tests/apply-no-operator.eo` is this reproducer as ethos's regression test. On replay ethos rejects the file (exit -6) with that message, logos rejects it as it did, and the replay reports that every checker agreed and none fell over. The crash no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
       "code": "FUZ0002",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "crash",
@@ -1456,12 +1461,7 @@
       "owner": "ethos",
       "seed": "campaign-b:5753",
       "source": "mutated:seed:local_ajreynol_cvc5-ai-3_test_regress_cli_regress0_bv_bv_to_int1.cpc",
-      "where": "tests/fuzz/crash-ethos-af49e1/case.cpc:2",
-      "closed_verdict": "fixed and landed",
-      "closed_why": "`(declare-const y (_))` no longer crashes ethos: `src/expr_parser.cpp` line 339 on ethos `main` raises the parse error \"Expected an operator for _\", and `tests/apply-no-operator.eo` is this reproducer as ethos's regression test. On replay ethos rejects the file (exit -6) with that message, logos rejects it as it did, and the replay reports that every checker agreed and none fell over. The crash no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
-      "closed_on": "2026-10-06",
-      "closed_commit": "087854695143b3cb085415f1c642b8763419668e",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/245"
+      "where": "tests/fuzz/crash-ethos-af49e1/case.cpc:2"
     },
     {
       "id": "d88112e31fcc646e",
@@ -1471,6 +1471,12 @@
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
       "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-un-1e92c8",
+      "closed_by": "logos",
+      "closed_commit": "4cd3a10e302a9f794f29eac5f0abd6a9a885242e",
+      "closed_on": "2026-11-17",
+      "closed_pr": "https://github.com/cvc5/logos/pull/481",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "logos now reads the conclusion a `step` or `step-pop` states and checks it against the one the rule derives, by emitting the calculus's `check_proven` command after the step (`annots` and `splitConclusion` in `Logos/Parser.lean`, documented in `docs/parser.md`); before, `dropConclusion` discarded it. logos moved; ethos refused the file before and still does. On replay ethos answers \"Unexpected conclusion for rule contra\" and logos answers `incorrect` (\"the checker became stuck at the conclusion of step @c3\"), and the replay reports that every checker agreed. The overaccept no longer reproduces. The note's second half holds too: the same step with an undeclared symbol in its conclusion is now refused at parse (\"unknown identifier zzz\"), and with the correct conclusion `false` it is still `correct`. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` c7d3db902bee86b8ef61c3cd7695b0b0ba8d838b and logos built at `main` cf18742973861b3718d04c5f25775448098ff474, both exported and built on 2026-11-17, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the 2026-09-21 logos on this machine's `PATH` still answers `correct` on the reproducer, so the change is in the checker.",
       "code": "FUZ0001",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "overaccept",
@@ -1497,13 +1503,7 @@
       "owner": "ethos+logos",
       "seed": "conclusion:124",
       "source": "feature",
-      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-un-1e92c8/case.cpc:2",
-      "closed_verdict": "fixed and landed",
-      "closed_why": "logos now reads the conclusion a `step` or `step-pop` states and checks it against the one the rule derives, by emitting the calculus's `check_proven` command after the step (`annots` and `splitConclusion` in `Logos/Parser.lean`, documented in `docs/parser.md`); before, `dropConclusion` discarded it. logos moved; ethos refused the file before and still does. On replay ethos answers \"Unexpected conclusion for rule contra\" and logos answers `incorrect` (\"the checker became stuck at the conclusion of step @c3\"), and the replay reports that every checker agreed. The overaccept no longer reproduces. The note's second half holds too: the same step with an undeclared symbol in its conclusion is now refused at parse (\"unknown identifier zzz\"), and with the correct conclusion `false` it is still `correct`. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` c7d3db902bee86b8ef61c3cd7695b0b0ba8d838b and logos built at `main` cf18742973861b3718d04c5f25775448098ff474, both exported and built on 2026-11-17, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the 2026-09-21 logos on this machine's `PATH` still answers `correct` on the reproducer, so the change is in the checker.",
-      "closed_on": "2026-11-17",
-      "closed_commit": "4cd3a10e302a9f794f29eac5f0abd6a9a885242e",
-      "closed_pr": "https://github.com/cvc5/logos/pull/481",
-      "closed_by": "logos"
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-un-1e92c8/case.cpc:2"
     },
     {
       "id": "1cc815407beb3759",
@@ -1513,6 +1513,12 @@
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
       "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7cc7d4",
+      "closed_by": "logos",
+      "closed_commit": "2afc6986c91dd60f1fecfbec7d35d300671db8ff",
+      "closed_on": "2026-10-06",
+      "closed_pr": "https://github.com/cvc5/logos/pull/471",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "logos's parser now requires every declared name, including a datatype constructor, to be a symbol: `parseSymbol` in `Logos/Parser.lean` refuses a literal, so `#b1` is no longer read as a nullary constructor. logos moved; ethos still refuses the token as it did. On replay ethos rejects with \"Expected SMT-LIBv2 symbol, got `_` (BINARY_LITERAL)\" and logos with \"expected a symbol, got #b1\", and the replay reports that every checker agreed. The overaccept no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
       "code": "FUZ0001",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "overaccept",
@@ -1539,13 +1545,7 @@
       "owner": "ethos+logos",
       "seed": "final:7487",
       "source": "mutated:feature",
-      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7cc7d4/case.cpc:2",
-      "closed_verdict": "fixed and landed",
-      "closed_why": "logos's parser now requires every declared name, including a datatype constructor, to be a symbol: `parseSymbol` in `Logos/Parser.lean` refuses a literal, so `#b1` is no longer read as a nullary constructor. logos moved; ethos still refuses the token as it did. On replay ethos rejects with \"Expected SMT-LIBv2 symbol, got `_` (BINARY_LITERAL)\" and logos with \"expected a symbol, got #b1\", and the replay reports that every checker agreed. The overaccept no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
-      "closed_on": "2026-10-06",
-      "closed_commit": "2afc6986c91dd60f1fecfbec7d35d300671db8ff",
-      "closed_pr": "https://github.com/cvc5/logos/pull/471",
-      "closed_by": "logos"
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7cc7d4/case.cpc:2"
     },
     {
       "id": "4a419fe0339d88b6",
@@ -1555,6 +1555,12 @@
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
       "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-a--4aa4ad",
+      "closed_by": "ethos",
+      "closed_commit": "087854695143b3cb085415f1c642b8763419668e",
+      "closed_on": "2026-10-06",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/245",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos now beta-reduces an application of an overloaded `define`: `State::getOverloadInternal` in `src/state.cpp` on ethos `main` calls `mkBetaReduceInternal` (line 1879), so the two uses of the twice-declared macro resolve to the same term and `contra` checks. ethos moved; logos already accepted. On replay both checkers answer `correct`, and the replay reports that every checker agreed. The disagreement no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
       "code": "FUZ0001",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "overaccept",
@@ -1581,13 +1587,7 @@
       "owner": "ethos+logos",
       "seed": "final:1425",
       "source": "mutated:feature",
-      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-a--4aa4ad/case.cpc:2",
-      "closed_verdict": "fixed and landed",
-      "closed_why": "ethos now beta-reduces an application of an overloaded `define`: `State::getOverloadInternal` in `src/state.cpp` on ethos `main` calls `mkBetaReduceInternal` (line 1879), so the two uses of the twice-declared macro resolve to the same term and `contra` checks. ethos moved; logos already accepted. On replay both checkers answer `correct`, and the replay reports that every checker agreed. The disagreement no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
-      "closed_on": "2026-10-06",
-      "closed_commit": "087854695143b3cb085415f1c642b8763419668e",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/245",
-      "closed_by": "ethos"
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-a--4aa4ad/case.cpc:2"
     },
     {
       "id": "48d0d19946863a67",
@@ -1596,6 +1596,7 @@
       "description": "ethos accepted what logos refused: Error parsing proof: Error: parametric datatype List (...) is not supported",
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
+      "ask": "Replayed 2026-12-06 against ethos `main` `4387d4c6` and logos `main` `c88e4c2d`, both built from exports: **the recorded cause is gone, and a narrower disagreement is left.** logos now reads parametric datatypes: with `(as nil (List Int))` on line 4, both checkers print `correct`. What still disagrees is the line as committed, `( nil (List Int))`, an ambiguous constructor applied to its return type without `as`. ethos prints `correct`. logos becomes stuck loading assumption 1 and prints `incorrect`, so a fresh run would bucket it as `disagreement-ethos-accept-logos-reject-error-the-checker-f34088`. The ethos user manual, *Ambiguous Functions*, says every use of an ambiguous function must use `as`, so ethos accepts a form its own manual rules out, probably because `as` is sugar for an opaque application that the bare form reaches directly. **ethos:** should the bare application be refused, or is it Eunoia that the manual should document? **logos:** if it is not Eunoia, refusing it at parse with a message is better than becoming stuck. If ethos rules that it is, read it as `as`. The row closes on whichever side's change or ruling settles it, recorded as `closed_by`.",
       "bucket": "disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c",
       "code": "FUZ0005",
       "evidence": "recorded reproducer; not replayed by this export",
@@ -1623,8 +1624,7 @@
       "owner": "ethos+logos",
       "seed": "final:11746",
       "source": "mutated:seed:local_ajreynol_cvc5-ai-3_test_regress_cli_regress0_datatypes_dt-param-simple-unsat.cpc",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc:2",
-      "ask": "Replayed 2026-12-06 against ethos `main` `4387d4c6` and logos `main` `c88e4c2d`, both built from exports: **the recorded cause is gone, and a narrower disagreement is left.** logos now reads parametric datatypes: with `(as nil (List Int))` on line 4, both checkers print `correct`. What still disagrees is the line as committed, `( nil (List Int))`, an ambiguous constructor applied to its return type without `as`. ethos prints `correct`. logos becomes stuck loading assumption 1 and prints `incorrect`, so a fresh run would bucket it as `disagreement-ethos-accept-logos-reject-error-the-checker-f34088`. The ethos user manual, *Ambiguous Functions*, says every use of an ambiguous function must use `as`, so ethos accepts a form its own manual rules out, probably because `as` is sugar for an opaque application that the bare form reaches directly. **ethos:** should the bare application be refused, or is it Eunoia that the manual should document? **logos:** if it is not Eunoia, refusing it at parse with a message is better than becoming stuck. If ethos rules that it is, read it as `as`. The row closes on whichever side's change or ruling settles it, recorded as `closed_by`."
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-147d8c/case.cpc:2"
     },
     {
       "id": "4bdbda42c0bc7861",
@@ -1634,6 +1634,12 @@
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
       "bucket": "disagreement-ethos-accept-logos-reject-error-parsing-pro-0e9250",
+      "closed_by": "logos",
+      "closed_commit": "e0cdc333ed0a9e02e0bae2018792013aacda2226",
+      "closed_on": "2026-12-04",
+      "closed_pr": "https://github.com/cvc5/logos/pull/517",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "logos's parser now reads `lambda` as a binder, the same way it reads `forall` and `exists`: logos #517 changed `docs/parser.md` from \"Logos has no representation for it, so a term using it is not read\" to \"`lambda` is a binder in CPC too and is read the same way\". logos moved; ethos accepted the file before and still does. On replay ethos answers `correct` and logos answers `incomplete` (\"assumption N has no SMT-LIB translation, so this proof is outside the fragment the correctness theorem covers\"), which the fuzzer reads as agreement, and the replay reports that every checker agreed. The underaccept no longer reproduces. The note's second half holds too: the same refutation with `forall` or `exists` in place of `lambda` is `correct` for both. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 6a4c7d13147de9268138c301781c0d45238313fa and logos built at 0243b00e994acf75ed88f4e65269bb529ae639ff (`main` but for #545, string-rewrite proofs only, with the Lean build logos's CI published as build-0243b00e restored and `lake build logos` run), both exported on 2026-12-04, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. The commit was identified by reading logos's history, not by bisecting a build: E11's replay at logos `main` cf18742973861b3718d04c5f25775448098ff474 on 2026-11-17 still reproduced the refusal, and #517 (2026-11-20) is the one change since then to how the parser reads `lambda`.",
       "code": "FUZ0005",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "underaccept",
@@ -1660,13 +1666,7 @@
       "owner": "ethos+logos",
       "seed": "final:619",
       "source": "feature",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-0e9250/case.cpc:2",
-      "closed_verdict": "fixed and landed",
-      "closed_by": "logos",
-      "closed_commit": "e0cdc333ed0a9e02e0bae2018792013aacda2226",
-      "closed_pr": "https://github.com/cvc5/logos/pull/517",
-      "closed_on": "2026-12-04",
-      "closed_why": "logos's parser now reads `lambda` as a binder, the same way it reads `forall` and `exists`: logos #517 changed `docs/parser.md` from \"Logos has no representation for it, so a term using it is not read\" to \"`lambda` is a binder in CPC too and is read the same way\". logos moved; ethos accepted the file before and still does. On replay ethos answers `correct` and logos answers `incomplete` (\"assumption N has no SMT-LIB translation, so this proof is outside the fragment the correctness theorem covers\"), which the fuzzer reads as agreement, and the replay reports that every checker agreed. The underaccept no longer reproduces. The note's second half holds too: the same refutation with `forall` or `exists` in place of `lambda` is `correct` for both. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 6a4c7d13147de9268138c301781c0d45238313fa and logos built at 0243b00e994acf75ed88f4e65269bb529ae639ff (`main` but for #545, string-rewrite proofs only, with the Lean build logos's CI published as build-0243b00e restored and `lake build logos` run), both exported on 2026-12-04, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. The commit was identified by reading logos's history, not by bisecting a build: E11's replay at logos `main` cf18742973861b3718d04c5f25775448098ff474 on 2026-11-17 still reproduced the refusal, and #517 (2026-11-20) is the one change since then to how the parser reads `lambda`."
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-0e9250/case.cpc:2"
     },
     {
       "id": "893a71805a2c431d",
@@ -1675,6 +1675,7 @@
       "description": "ethos accepted what logos refused: Error parsing proof: Error: no declaration of <= takes N indices and N arguments",
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
+      "ask": "Replayed 2026-12-06 against ethos `main` `4387d4c6` and logos `main` `c88e4c2d`, both built from exports: **unchanged.** `(<= 7)` is a `:chainable` operator applied to one argument. The ethos user manual, *Chainable*, defines that case: it reduces to the nil terminator of the combining operator, which is `and`'s `true` in CPC. So ethos is following its documentation, and the file is a valid refutation of `true` and `(not true)`. logos refuses to parse it: `no declaration of <= takes 0 indices and 1 arguments`. **logos:** support the single-argument form, or say it is out of scope. cvc5 emitted it in none of 448 harvested proofs, so `declined` with that reason is a legitimate answer. **ethos:** nothing is asked unless you read the manual differently.",
       "bucket": "disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4",
       "code": "FUZ0005",
       "evidence": "recorded reproducer; not replayed by this export",
@@ -1702,8 +1703,7 @@
       "owner": "ethos+logos",
       "seed": "final:5101",
       "source": "feature",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc:2",
-      "ask": "Replayed 2026-12-06 against ethos `main` `4387d4c6` and logos `main` `c88e4c2d`, both built from exports: **unchanged.** `(<= 7)` is a `:chainable` operator applied to one argument. The ethos user manual, *Chainable*, defines that case: it reduces to the nil terminator of the combining operator, which is `and`'s `true` in CPC. So ethos is following its documentation, and the file is a valid refutation of `true` and `(not true)`. logos refuses to parse it: `no declaration of <= takes 0 indices and 1 arguments`. **logos:** support the single-argument form, or say it is out of scope. cvc5 emitted it in none of 448 harvested proofs, so `declined` with that reason is a legitimate answer. **ethos:** nothing is asked unless you read the manual differently."
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc:2"
     },
     {
       "id": "26af98b965618686",
@@ -1713,6 +1713,12 @@
       "first_seen": "2026-09-22",
       "last_seen": "2026-09-22",
       "bucket": "disagreement-ethos-accept-logos-reject-error-parsing-pro-889ea9",
+      "closed_by": "logos",
+      "closed_commit": "2afc6986c91dd60f1fecfbec7d35d300671db8ff",
+      "closed_on": "2026-10-06",
+      "closed_pr": "https://github.com/cvc5/logos/pull/471",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "logos now reads the singular `declare-datatype` as a one-datatype `declare-datatypes` block in `Logos/Parser.lean`. logos moved; ethos accepted the file before and still does. On replay both checkers answer `correct`, and the replay reports that every checker agreed. The underaccept no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
       "code": "FUZ0005",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "underaccept",
@@ -1739,13 +1745,7 @@
       "owner": "ethos+logos",
       "seed": "final:609",
       "source": "feature",
-      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-889ea9/case.cpc:2",
-      "closed_verdict": "fixed and landed",
-      "closed_why": "logos now reads the singular `declare-datatype` as a one-datatype `declare-datatypes` block in `Logos/Parser.lean`. logos moved; ethos accepted the file before and still does. On replay both checkers answer `correct`, and the replay reports that every checker agreed. The underaccept no longer reproduces. Replayed with `python3 -m anoieu_fuzz replay` against ethos built at `main` 30775b24b00aaf1f361e943f00b9ea124c857e35 and logos built at `main` a1871ba20d880cf0089e05ddecdf570027c82dee, both exported and built on 2026-10-06, with logos's flattened `install/defs/Cpc.cached.eo` at that commit as the signature for ethos. As a control, the same signature with the 2026-09-21 builds on this machine's `PATH` still reproduces the recorded outcome, so the change is in the checkers.",
-      "closed_on": "2026-10-06",
-      "closed_commit": "2afc6986c91dd60f1fecfbec7d35d300671db8ff",
-      "closed_pr": "https://github.com/cvc5/logos/pull/471",
-      "closed_by": "logos"
+      "where": "tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-889ea9/case.cpc:2"
     },
     {
       "id": "616a00f7b83e4a0a",
@@ -1755,6 +1755,11 @@
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "bucket": "crash-ethos-segfault-in-typechecker-evaluatenil-fde668",
+      "closed_commit": "ae2dd5bd3f34ee665dbe14099b14dc4136ec9e25",
+      "closed_on": "2026-12-06",
+      "closed_pr": "https://github.com/cvc5/ethos/pull/307",
+      "closed_verdict": "fixed and landed",
+      "closed_why": "ethos #307 makes the nil terminator of an overloaded parameterized `:right-assoc-nil` operator come from the overload being applied (`src/state.cpp`), and adds `tests/overload-param-nil.eo` as a regression; its commit message reads \"Found by anoieu\". On replay the reproducer segfaults (exit 139) with ethos built at `ae2dd5bd^` and prints `correct` with ethos built at `ae2dd5bd` and at `main` `4387d4c6`, which is pathos-eo's answer, so the crash no longer reproduces and the change is #307's. Built from `git archive` exports on 2026-12-06.",
       "code": "FUZ0002",
       "evidence": "recorded reproducer; not replayed by this export",
       "kind": "crash",
@@ -1781,12 +1786,159 @@
       "owner": "ethos",
       "seed": "7:2133",
       "source": "mutated:generated",
-      "where": "tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo:2",
-      "closed_verdict": "fixed and landed",
-      "closed_why": "ethos #307 makes the nil terminator of an overloaded parameterized `:right-assoc-nil` operator come from the overload being applied (`src/state.cpp`), and adds `tests/overload-param-nil.eo` as a regression; its commit message reads \"Found by anoieu\". On replay the reproducer segfaults (exit 139) with ethos built at `ae2dd5bd^` and prints `correct` with ethos built at `ae2dd5bd` and at `main` `4387d4c6`, which is pathos-eo's answer, so the crash no longer reproduces and the change is #307's. Built from `git archive` exports on 2026-12-06.",
-      "closed_on": "2026-12-06",
-      "closed_commit": "ae2dd5bd3f34ee665dbe14099b14dc4136ec9e25",
-      "closed_pr": "https://github.com/cvc5/ethos/pull/307"
+      "where": "tests/fuzz/crash-ethos-segfault-in-typechecker-evaluatenil-fde668/case.eo:2"
+    },
+    {
+      "id": "598b1643912a9681",
+      "bug": "FUZ0001-disagreement-ethos-reject-logos-reject-pathos-accept-err-854728",
+      "tool": "anoieu-fuzz",
+      "description": "pathos accepted what ethos, logos refused: Error: <path>:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "bucket": "disagreement-ethos-reject-logos-reject-pathos-accept-err-854728",
+      "code": "FUZ0001",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "overaccept",
+      "mode": "proof",
+      "note": "pathos reads a raw tab, line feed or byte from 128 up (e.g. é) in a string literal; ethos (since #309) and logos (since #555, c88e4c2d, the revision pathos pins) refuse it. pathos's CPC documentation (keep_all_chars) says it keeps these characters because logos does, which logos no longer does. Found at ethos 7f54a565, logos c2db72a1, pathos b0c4527",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Illegal string character, whitespace other than space must be encoded as an escape sequence, e.g. \\u{N} for tab",
+          "exit": -6,
+          "seconds": 0.126,
+          "status": "rejected"
+        },
+        {
+          "checker": "logos",
+          "coarse": "reject",
+          "detail": "Error parsing proof: Error: the string literal \"a\tb\" contains the character with code N, which has to be written as an escape sequence such as \\u{N}",
+          "exit": 1,
+          "seconds": 0.007,
+          "status": "rejected"
+        },
+        {
+          "checker": "pathos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.009,
+          "status": "correct"
+        }
+      ],
+      "owner": "pathos",
+      "seed": "hand-written:pathos-raw-tab",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc:2"
+    },
+    {
+      "id": "0219650be8a673a7",
+      "bug": "FUZ0001-disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265",
+      "tool": "anoieu-fuzz",
+      "description": "logos accepted what ethos refused: Error: <path>:N.N: Expected SMT-LIBv2 symbol, got `_` (INTEGER_LITERAL).",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265",
+      "code": "FUZ0001",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "overaccept",
+      "mode": "proof",
+      "note": "logos takes a literal (7, \"a\", #b1) as the id of an assume or step and refers to it in :premises; ethos refuses the token. Every other name position in logos (declare-const, declare-sort, define, binders, parameters) now refuses a literal with 'expected a symbol', so this looks like the residue of the 7cc7d4 fix. Found at ethos 7f54a565, logos c2db72a1",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Expected SMT-LIBv2 symbol, got `_` (INTEGER_LITERAL).",
+          "exit": -6,
+          "seconds": 0.092,
+          "status": "rejected"
+        },
+        {
+          "checker": "logos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.014,
+          "status": "correct"
+        }
+      ],
+      "owner": "logos",
+      "seed": "hand-written:logos-literal-id",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc:2"
+    },
+    {
+      "id": "ba6632880909e665",
+      "bug": "FUZ0001-disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66",
+      "tool": "anoieu-fuzz",
+      "description": "logos accepted what ethos refused: Error: <path>:N.N: Expression of unexpected type:",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66",
+      "code": "FUZ0001",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "overaccept",
+      "mode": "proof",
+      "note": "logos accepts a term that is not a sort as the type of declare-const: and, 1, (and true true). ethos refuses (Expression of unexpected type ... Expected: Type). When the constant is used, logos gets stuck rather than answering correct, so this is parser leniency, not a wrong verdict. Found at ethos 7f54a565, logos c2db72a1",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Expression of unexpected type:",
+          "exit": -6,
+          "seconds": 0.089,
+          "status": "rejected"
+        },
+        {
+          "checker": "logos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.005,
+          "status": "correct"
+        }
+      ],
+      "owner": "logos",
+      "seed": "hand-written:logos-term-sort",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc:2"
+    },
+    {
+      "id": "c03c02eb87755eac",
+      "bug": "FUZ0001-disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa",
+      "tool": "anoieu-fuzz",
+      "description": "logos accepted what ethos refused: Error: <path>:N.N: Expected rule in step",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "bucket": "disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa",
+      "code": "FUZ0001",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "overaccept",
+      "mode": "proof",
+      "note": "logos reads the attributes of a step in any order and repeated: :premises before :rule, :args before :premises, and a second :premises or :args are all accepted; ethos reads :rule, :premises, :args once each in that order and refuses otherwise. logos's parser documentation does not mention it. Found at ethos 7f54a565, logos c2db72a1",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Expected rule in step",
+          "exit": -6,
+          "seconds": 0.092,
+          "status": "rejected"
+        },
+        {
+          "checker": "logos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.004,
+          "status": "correct"
+        }
+      ],
+      "owner": "logos",
+      "seed": "hand-written:logos-attr-order",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc:2"
     }
   ]
 }

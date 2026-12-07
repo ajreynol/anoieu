@@ -1,0 +1,5 @@
+; anoieu-fuzz proof case, seed hand-written:logos-term-sort (probe)
+(declare-const c and)
+(assume @a true)
+(assume @b (not true))
+(step @s false :rule contra :premises (@a @b))
