@@ -173,6 +173,8 @@ No open findings.
 - **Note:** pathos reads a raw tab, line feed or byte from 128 up (e.g. é) in a string literal; ethos (since #309) and logos (since #555, c88e4c2d, the revision pathos pins) refuse it. pathos's CPC documentation (keep\_all\_chars) says it keeps these characters because logos does, which logos no longer does. Found at ethos 7f54a565, logos c2db72a1, pathos b0c4527
 - **First and last ingested:** 2026-12-07, 2026-12-07
 
+**Ask.** Replayed 2026-12-09 against pathos `main` 397007a (built from the checkout), ethos 4ee814e0, logos 06bfc7b1 and kairos 0d1e701: **unchanged.** `pathos` still prints `correct` for a raw tab in a string literal, and also for a raw line feed, carriage return, NUL, DEL and `é`. ethos, pathos-eo, logos and kairos refuse each one. pathos now pins logos 7059277d (`difftest.env`), which includes #555, and the comment on `keep_all_chars` (`crates/pathos-check/src/checker.rs`) still says these are read "as logos does", which logos no longer does. **pathos:** drop `keep_all_chars` from `Options::cpc_checker`, or keep only the UTF-8 code-point reading logos still has, and refuse the control characters and raw non-ASCII bytes ethos refuses.
+
 Reproduce, from a checkout of anoieu:
 
 ```bash
