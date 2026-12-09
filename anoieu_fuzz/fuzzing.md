@@ -734,6 +734,20 @@ Not promoted:
   `.x` declared, `(_ bv8 3)`, a zero-width bit-vector, a second `set-logic`,
   redeclared constants, and a sort outside the declared logic.
 
+The same day, after the rows went out, the closure replay ran against logos
+`06bfc7b1` (#554) and telos `bb614cc`. Six rows moved
+([`E14`](../docs/experience.md), [`E15`](../docs/experience.md)):
+
+- The three second-round logos rows closed on #559: logos now refuses each
+  reproducer. kairos still accepts them until it bumps its logos pin.
+- Both telos rows closed on `bb614cc`. Telos refuses the repeated `let` and
+  prints tuples flat, and its proofs of the two regress0 files now check
+  under all five.
+- `f6a94c` passes under all five with #554's `Cpc.cached.eo`, but cvc5's
+  `Datatypes.eo`, which that file is compiled from, does not have the change
+  yet. It stays open with an `ask`.
+- `c9fb7b` (duplicate datatype names) still reproduces at logos `06bfc7b1`.
+
 ## Running it in CI
 
 Not on push. A fuzzer that fails a build finds a new bug and turns somebody's

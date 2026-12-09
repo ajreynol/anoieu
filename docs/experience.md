@@ -58,8 +58,9 @@ fails when it is stale, so no closure has to remember to update it.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | cvc5 | 38 | 25 | 0 | 0 | 13 | 0 |
 | ethos | 23 | 10 | 2 | 4 | 7 | 0 |
-| logos | 25 | 6 | 0 | 2 | 0 | 17 |
-| **total** | **86** | **41** | **2** | **6** | **20** | **17** |
+| logos | 28 | 9 | 0 | 2 | 0 | 17 |
+| telos | 2 | 2 | 0 | 0 | 0 | 0 |
+| **total** | **91** | **46** | **2** | **6** | **20** | **17** |
 
 Closed observations only, counted from [`bug_db/bugs.json`](../bug_db/bugs.json); do not edit by hand. A disagreement between two checkers counts against the one whose change or ruling closed it. *Bugs found* leaves out 1 withdrawn observation(s), which were our error, and 1 re-coded one(s), which another entry carries. *Ground truth elsewhere* is the verdict `not audited`: the row is against a file the project carries but does not author, such as a vendored copy, so it is settled and nobody there owes a fix.
 
@@ -756,6 +757,96 @@ nothing here is waiting on it.
   message made the commit findable without bisecting.
   [`bug_db/for-maintainers.md`](../bug_db/for-maintainers.md) now asks for that
   line, with the finding's id.
+
+## E14: logos made its parser refuse three forms ethos refuses, citing the fuzzer's buckets, and changed a datatype rule in its copy of the signature
+
+| | |
+| --- | --- |
+| **When** | 2026-12-09 (replay); #559 landed 2026-12-08, #554 on 2026-12-09 |
+| **Kind** | positive. One pull request answered three fuzzer rows, naming each by bucket |
+| **Ours** | `0219650be8a673a7`, `ba6632880909e665`, `c03c02eb87755eac` (all `FUZ0001`, buckets `7fc265`, `212f66`, `0bb5fa`), from hand-written probes in the 2026-12-07 parser round; `95c7c0c96d6eb031` (`FUZ0001`, bucket `f6a94c`), from the 2026-12-09 round |
+| **Theirs** | logos [#559](https://github.com/cvc5/logos/pull/559), [`ffc54b47`](https://github.com/cvc5/logos/commit/ffc54b47242135b220a2d80bbea54dbed83cd82c); logos [#554](https://github.com/cvc5/logos/pull/554), [`06bfc7b1`](https://github.com/cvc5/logos/commit/06bfc7b17e6ce777a4c03de500c6302b74bf8fe9) |
+| **Outcome** | 3 rows closed `fixed and landed` on #559; 1 row left open with an `ask`, because #554's change has not reached the signature logos compiles from |
+
+**What happened.** Logos's proof parser accepted three things ethos refuses: a
+literal used as a step name (`(assume 7 true)`), a term that is not a sort used
+as a declared type (`(declare-const c and)`), and step annotations in any order
+or repeated. #559 changed all three in the parser. Step names are now read with
+`parseSymbol`. A new `Config.isSort` makes a declaration whose type is not a
+sort fail with "expected a type". `parseAnnots` now wants `:rule` first. Its
+description reads *"Found by anoieu"* and names each row's bucket. We rebuilt
+logos at `main` `06bfc7b1` and replayed the three reproducers, and logos now
+refuses each one with its own message, as ethos, pathos-eo and pathos do.
+
+#554 changed `dt-collapse-tester` in logos's `install/defs/Cpc.cached.eo`. It
+now requires `($dt_eq_cons ($dt_inst_cons_of (eo::typeof t) c) t)` rather than
+`($dt_eq_cons c t)`. With that signature, ethos accepts cvc5's
+`(is nil (as nil (L Int)))` step, and all five checkers agree on `f6a94c`.
+
+**Not closed.** `95c7c0c96d6eb031`. Logos compiles `Cpc.cached.eo` from cvc5's
+`Cpc.eo` (`install/install-cpc.sh`), and cvc5 `main` `de4340a`'s
+`proofs/eo/cpc/rules/Datatypes.eo` still has the old requirement. No fetched
+cvc5 branch has the new text, so the fix is in a copy and not in its source. The
+row carries an `ask` and closes when cvc5 lands the change. `f24b7c370df93769`
+(two datatypes of one name in one `declare-datatypes`) still reproduces at
+`06bfc7b1` and was not addressed. kairos 0d1e701 still accepts all three #559
+reproducers, because it pins logos 1400f582. That is a pin to bump, not a row.
+
+**What we learned.**
+
+- **Replay against the revision the closure names, not the last one built.**
+  The first replay of this round used logos `fcfd6d86`, built a few hours
+  earlier, and #554 landed after it. That replay would have reported
+  `f6a94c` as open and missed the change to it.
+- **A fix in a compiled signature is not a fix in the signature.** #554 made
+  the replay pass, which is the usual closing evidence. But the file it
+  changed is generated from cvc5's, and the next `install-cpc.sh` run would
+  undo the change unless cvc5 takes it. A row against a signature closes on the
+  file it is compiled from.
+- **Naming the bucket in the PR made the three closures a lookup.** Each #559
+  item cites the fuzzer bucket, so matching rows to changes took no bisecting.
+
+## E15: telos fixed a wrong answer and a proof shape the fuzzer found the day they were filed, citing both ids
+
+| | |
+| --- | --- |
+| **When** | 2026-12-09 |
+| **Kind** | positive. Both telos rows closed within hours of being filed, with tests, and the commit names both ids |
+| **Ours** | `4097ed6be31ed8c4` (`FUZ0006`, bucket `contradiction-cvc5-unsat-telos-sat-8e03b6`), from `--mode smt2`; `0c0a69772d0bcbc3` (`FUZ0005`, owner `logos+telos`, bucket `0a9f70`), from telos's proofs of cvc5 regress0 |
+| **Theirs** | telos [`bb614cc`](https://github.com/ajreynol/telos/commit/bb614cc9abbacd8d227760f8fcfb8a6caa4e0360), on `main` |
+| **Outcome** | 2 rows closed `fixed and landed`; the second credited to telos |
+
+**What happened.** Telos is a verified SMT solver whose parser is not verified.
+It answered `sat` to a script cvc5 answers `unsat`:
+`(let ((a 1) (a x)) (not (= a 5)))` with `x` equal to 5. A frontend pass,
+`cvc5Numerals` in `Telos/Frontend/Script.lean`, replaced each let-bound
+numeral by the first binding of a repeated name and dropped the bindings. That
+skipped the elaborator's check for a name bound twice. Bb614cc leaves such a
+`let` for the elaborator to refuse and adds `test/solve/let-repeated-numeral`.
+On replay telos answers `(error "repeated let binding a: ...")`, which is
+SMT-LIB's rule, and the two solvers no longer give opposite answers.
+
+Separately, telos's proof printer wrote a tuple's tail by name, as
+`(_ (_ tuple a) (tuple b))`. Ethos reads `_` as application and checks this.
+Logos reads it as an indexed operator and gets stuck. Bb614cc writes the tail in
+full. We regenerated the proofs of the two cvc5 regress0 files that showed the
+split. Telos `fbb2fea`'s proofs have the nested form, and logos and kairos get
+stuck on them. Bb614cc's have none, and all five checkers answer `correct`.
+
+**What we learned.**
+
+- **A second solver needs its own mode, and that mode found the worst row of
+  the round.** The CPC checkers could not see an answer that was wrong but
+  well-formed. `--mode smt2` and `FUZ0006` exist because of this row, and
+  comparing `sat` with `unsat` is the cheapest check the fuzzer runs.
+- **An unverified frontend pass can skip a verified check.** The elaborator
+  already refused a repeated binding. The bug was a pass that ran before it and
+  rewrote the input so the check never saw it. Probes that reach the elaborator
+  only through such a pass are worth keeping.
+- **When a row offers two fixes, closing on one leaves the other's reproducer
+  live.** The hand-written `0a9f70` case still splits logos from ethos. That is
+  the documented difference over `_` and was never the defect. The closure
+  states this so a later replay does not reopen it.
 
 ## How this page is maintained
 

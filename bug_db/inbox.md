@@ -16,10 +16,9 @@ stated.
 | --- | ---: |
 | [cvc5](#cvc5) | 1 |
 | [ethos](#ethos) | 3 |
-| [logos](#logos) | 8 |
+| [logos](#logos) | 4 |
 | [eudaimonia](#eudaimonia) | 0 |
 | [pathos](#pathos) | 1 |
-| [telos](#telos) | 2 |
 
 ## cvc5
 
@@ -78,6 +77,8 @@ ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
 - **Note:** the two readings of an ambiguous constructor under as. cvc5 de4340a writes (is nil (as nil (L Int))), the tester's constructor bare, in dt-collapse-tester steps of ordinary proofs (e.g. (assert (not ((\_ is nil) (as nil (L Int)))))). ethos reads (as nil T) as the opaque (\_ nil T), so CPC's $dt\_eq\_cons finds nil and (\_ nil T) unequal and the step fails; pathos-eo follows ethos. logos, kairos and pathos read both as one nil and accept, so pathos and pathos-eo also disagree. With (is (as nil (L Int)) ...) all five accept. Under logos's semantics the step is valid, so this is ethos refusing cvc5 output rather than an unsound acceptance. ethos+logos: which reading is CPC's; cvc5 (printer) or the $dt\_eq\_cons signature may be where it is fixed. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)
 - **First and last ingested:** 2026-12-09, 2026-12-09
 
+**Ask.** logos #554 (06bfc7b1) changed dt-collapse-tester's requirement in logos's compiled copy of the signature, `install/defs/Cpc.cached.eo`, to `($dt_eq_cons ($dt_inst_cons_of (eo::typeof t) c) t)`, and with that copy all five checkers accept the reproducer (replayed 2026-12-09). That file is compiled from cvc5's `Cpc.eo`, and cvc5 `main` de4340a's `proofs/eo/cpc/rules/Datatypes.eo` still has `($dt_eq_cons c t)`; no fetched cvc5 branch has the new text. Does the change go to cvc5's signature? The row closes when it lands there.
+
 Reproduce, from a checkout of anoieu:
 
 ```bash
@@ -124,54 +125,6 @@ ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
     --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-accept-logos-reject-error-parsing-pro-acb5d4/case.cpc
 ```
 
-### `0219650be8a673a7` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
-
-- **Claim:** logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expected SMT-LIBv2 symbol, got \`\_\` (INTEGER\_LITERAL).
-- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc#L2)
-- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Expected SMT-LIBv2 symbol, got \`\_\` (INTEGER\_LITERAL).; logos correct
-- **Note:** logos takes a literal (7, "a", #b1) as the id of an assume or step and refers to it in :premises; ethos refuses the token. Every other name position in logos (declare-const, declare-sort, define, binders, parameters) now refuses a literal with 'expected a symbol', so this looks like the residue of the 7cc7d4 fix. Found at ethos 7f54a565, logos c2db72a1
-- **First and last ingested:** 2026-12-07, 2026-12-07
-
-Reproduce, from a checkout of anoieu:
-
-```bash
-ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
-  python3 -m anoieu_fuzz replay --mode proof \
-    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-7fc265/case.cpc
-```
-
-### `ba6632880909e665` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
-
-- **Claim:** logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expression of unexpected type:
-- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc#L2)
-- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Expression of unexpected type:; logos correct
-- **Note:** logos accepts a term that is not a sort as the type of declare-const: and, 1, (and true true). ethos refuses (Expression of unexpected type ... Expected: Type). When the constant is used, logos gets stuck rather than answering correct, so this is parser leniency, not a wrong verdict. Found at ethos 7f54a565, logos c2db72a1
-- **First and last ingested:** 2026-12-07, 2026-12-07
-
-Reproduce, from a checkout of anoieu:
-
-```bash
-ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
-  python3 -m anoieu_fuzz replay --mode proof \
-    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-212f66/case.cpc
-```
-
-### `c03c02eb87755eac` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes)
-
-- **Claim:** logos accepted what ethos refused: Error: &lt;path&gt;:N.N: Expected rule in step
-- **Where:** [tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc:2](../tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc#L2)
-- **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: Expected rule in step; logos correct
-- **Note:** logos reads the attributes of a step in any order and repeated: :premises before :rule, :args before :premises, and a second :premises or :args are all accepted; ethos reads :rule, :premises, :args once each in that order and refuses otherwise. logos's parser documentation does not mention it. Found at ethos 7f54a565, logos c2db72a1
-- **First and last ingested:** 2026-12-07, 2026-12-07
-
-Reproduce, from a checkout of anoieu:
-
-```bash
-ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
-  python3 -m anoieu_fuzz replay --mode proof \
-    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc
-```
-
 ### `95c7c0c96d6eb031` · [FUZ0001](../anoieu_fuzz/fuzzing.md#the-codes) · a disagreement with ethos
 
 - **Claim:** kairos, logos, pathos accepted what ethos, pathos-eo refused: Error: &lt;path&gt;:N.N: A step of rule dt-collapse-tester failed to check.
@@ -179,6 +132,8 @@ ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
 - **Recorded:** ethos rejected, exit -6 — Error: &lt;path&gt;:N.N: A step of rule dt-collapse-tester failed to check.; pathos-eo rejected, exit 1 — Error: &lt;path&gt;:N.N: A step of rule dt-collapse-tester failed to check.; logos correct; pathos correct; kairos correct
 - **Note:** the two readings of an ambiguous constructor under as. cvc5 de4340a writes (is nil (as nil (L Int))), the tester's constructor bare, in dt-collapse-tester steps of ordinary proofs (e.g. (assert (not ((\_ is nil) (as nil (L Int)))))). ethos reads (as nil T) as the opaque (\_ nil T), so CPC's $dt\_eq\_cons finds nil and (\_ nil T) unequal and the step fails; pathos-eo follows ethos. logos, kairos and pathos read both as one nil and accept, so pathos and pathos-eo also disagree. With (is (as nil (L Int)) ...) all five accept. Under logos's semantics the step is valid, so this is ethos refusing cvc5 output rather than an unsound acceptance. ethos+logos: which reading is CPC's; cvc5 (printer) or the $dt\_eq\_cons signature may be where it is fixed. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)
 - **First and last ingested:** 2026-12-09, 2026-12-09
+
+**Ask.** logos #554 (06bfc7b1) changed dt-collapse-tester's requirement in logos's compiled copy of the signature, `install/defs/Cpc.cached.eo`, to `($dt_eq_cons ($dt_inst_cons_of (eo::typeof t) c) t)`, and with that copy all five checkers accept the reproducer (replayed 2026-12-09). That file is compiled from cvc5's `Cpc.eo`, and cvc5 `main` de4340a's `proofs/eo/cpc/rules/Datatypes.eo` still has `($dt_eq_cons c t)`; no fetched cvc5 branch has the new text. Does the change go to cvc5's signature? The row closes when it lands there.
 
 Reproduce, from a checkout of anoieu:
 
@@ -204,22 +159,6 @@ ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
     --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-kairos-accept-logos-accept-pat-c9fb7b/case.cpc
 ```
 
-### `0c0a69772d0bcbc3` · [FUZ0005](../anoieu_fuzz/fuzzing.md#the-codes) · a disagreement with telos
-
-- **Claim:** ethos, pathos, pathos-eo accepted what logos, kairos refused: Error: the checker became stuck while loading assumption N:
-- **Where:** [tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc:2](../tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc#L2)
-- **Recorded:** ethos correct; pathos-eo correct; logos incorrect, exit 1 — Error: the checker became stuck while loading assumption N:; pathos correct; kairos incorrect, exit 1
-- **Note:** the documented split over \_ in a proof (ethos: higher-order application; logos: an indexed operator), now reached by a real producer. telos fbb2fea writes tuples as (\_ (\_ tuple a) (tuple b)) in its proofs: ethos, pathos-eo and pathos check them, logos and kairos get stuck and say incorrect. Seen on 2 of 700 cvc5 regress0 files run through telos (regress0/proofs/dt-inst-tuple-no-tester.smt2, regress0/datatypes/tuple-update-elim.smt2). The same proof with (tuple a b) is correct under all five. telos: print the flat form; logos: or read \_ as ethos's manual does. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)
-- **First and last ingested:** 2026-12-09, 2026-12-09
-
-Reproduce, from a checkout of anoieu:
-
-```bash
-ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
-  python3 -m anoieu_fuzz replay --mode proof \
-    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc
-```
-
 ## eudaimonia
 
 No open findings.
@@ -240,38 +179,4 @@ Reproduce, from a checkout of anoieu:
 ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
   python3 -m anoieu_fuzz replay --mode proof \
     --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-reject-logos-reject-pathos-accept-err-854728/case.cpc
-```
-
-## telos
-
-### `0c0a69772d0bcbc3` · [FUZ0005](../anoieu_fuzz/fuzzing.md#the-codes) · a disagreement with logos
-
-- **Claim:** ethos, pathos, pathos-eo accepted what logos, kairos refused: Error: the checker became stuck while loading assumption N:
-- **Where:** [tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc:2](../tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc#L2)
-- **Recorded:** ethos correct; pathos-eo correct; logos incorrect, exit 1 — Error: the checker became stuck while loading assumption N:; pathos correct; kairos incorrect, exit 1
-- **Note:** the documented split over \_ in a proof (ethos: higher-order application; logos: an indexed operator), now reached by a real producer. telos fbb2fea writes tuples as (\_ (\_ tuple a) (tuple b)) in its proofs: ethos, pathos-eo and pathos check them, logos and kairos get stuck and say incorrect. Seen on 2 of 700 cvc5 regress0 files run through telos (regress0/proofs/dt-inst-tuple-no-tester.smt2, regress0/datatypes/tuple-update-elim.smt2). The same proof with (tuple a b) is correct under all five. telos: print the flat form; logos: or read \_ as ethos's manual does. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)
-- **First and last ingested:** 2026-12-09, 2026-12-09
-
-Reproduce, from a checkout of anoieu:
-
-```bash
-ETHOS=<ethos>/build/src/ethos LOGOS=<logos>/.lake/build/bin/logos \
-  python3 -m anoieu_fuzz replay --mode proof \
-    --signature <logos>/install/defs/Cpc.cached.eo tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc
-```
-
-### `4097ed6be31ed8c4` · [FUZ0006](../anoieu_fuzz/fuzzing.md#the-codes)
-
-- **Claim:** telos answered sat where cvc5 answered unsat
-- **Where:** [tests/fuzz/contradiction-cvc5-unsat-telos-sat-8e03b6/case.smt2:2](../tests/fuzz/contradiction-cvc5-unsat-telos-sat-8e03b6/case.smt2#L2)
-- **Recorded:** cvc5 unsat; telos sat
-- **Note:** telos reads a let that binds one name twice, when a binding is a numeral, as the first binding and answers for that problem: here sat, where cvc5 (which takes the last binding) answers unsat. With two numerals, (let ((a 1) (a 2)) (not (= a 1))), cvc5 says sat and telos unsat. The cause is the cvc5Numerals pass (Telos/Frontend/Script.lean, the let case near line 542): it substitutes let-bound numerals into the body with the first binding of a repeated name and drops those bindings, so the elaborator's 'repeated let binding' check (Telos/Frontend/Elab.lean) never sees them; it does refuse (let ((a true) (a false)) a). telos-reader-check reports agree, since it reads the rewritten text. kairos refuses such a let in a reference as 'bound more than once'; ethos and pathos-eo take the last binding, as cvc5 does, and reject telos's proof as not matching the reference. telos's theorems do not cover parsing, so this is no break of them, but its answer is wrong for the script as cvc5 and ethos read it; refusing the script, as the elaborator intends, is the fix. Found at telos fbb2fea (local build, uncommitted edits in two solver files only), cvc5 de4340a
-- **First and last ingested:** 2026-12-09, 2026-12-09
-
-Reproduce, from a checkout of anoieu:
-
-```bash
-CVC5=<cvc5>/build/bin/cvc5 TELOS=<telos>/.lake/build/bin/telos \
-  python3 -m anoieu_fuzz replay --mode smt2 \
-    --config anoieu_fuzz/smt2-solvers.json tests/fuzz/contradiction-cvc5-unsat-telos-sat-8e03b6/case.smt2
 ```
