@@ -68,8 +68,9 @@ material is a different thing and is fine: this tree is ours to archive.
 
 Do not relax a check merely to make CI green; what a new one owes is below,
 under [adding a check](#adding-a-check-to-the-policy-checker). Keep downstream
-compatibility explicit: declarations may link either the current shared policy
-or its former anoieu location. Anoieu's owner and script-catalog checks read this page.
+compatibility explicit. A declaration is read for the claim alone; where it links
+the policy is not checked, so no member is graded on a URL. Anoieu's owner and
+script-catalog checks read this page.
 
 ## Adding a check to the policy checker
 

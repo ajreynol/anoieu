@@ -59,77 +59,35 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #: `REPO_ROOT` stays this one, because a few checks are about anoieu's own files.
 ROOT = REPO_ROOT
 CHECKER_REPO = "ajreynol/anoieu"
-POLICY_REPO = "ajreynol/kanon"
-#: Where the ecosystem's accountable people are named, and the only place they
-#: are. Every other page that has to identify ownership links this anchor, so
-#: that a change of maintainer does not leave copies of the old statement
-#: behind. `check_owner_unadvertised` reads it; the authority is the policy.
-MAINTAINERS_ANCHOR = "docs/policy.md#human-maintainers"
-# Accept pre-handoff declarations without making members rewrite their README.
-POLICY_REPOS = (POLICY_REPO, CHECKER_REPO)
+#: The shared list of the ecosystem's accountable people, kept in kanon's
+#: `docs/policy.md`. Every other page that identifies ownership links it rather
+#: than naming a person. Matched by anchor rather than by URL, so a link survives
+#: the list moving page or repository. `check_owner_unadvertised` reads it.
+MAINTAINERS_ANCHOR = "#human-maintainers"
+MAINTAINERS_PAGE = "https://github.com/ajreynol/kanon/blob/main/docs/policy.md#human-maintainers"
 DEFAULT_POLICY_VERSION = "1"
 
-# Rules with no automated check, and the honest reason. Printed on every run.
+# What this checker cannot see, and why. Printed on every run.
 #
-# **Every line here is a rule the shared policy actually carries.** *A repository
-# with a result writes it up in `report/`* was in this list and is not in
-# `policy.md` or `vision.md`: the convention was anoieu's, announced in our `D14`
-# while this repository held the policy, and it did not survive the handoff to
-# kanon. dokimasia reported that twice, as their `D10` and `D15`, before it was
-# taken out on 2026-09-19. A line here is read as *the policy asks this and we
-# cannot check it*, which is a claim about somebody else's document.
+# **Every line is about this checker's own limits**, not a paraphrase of the
+# shared policy: a list of somebody else's rules, by number, printed in every
+# member's build, goes stale whenever they renumber. The policy itself is the
+# place to read what it asks; this says where the mechanical reading stops.
 UNCHECKED = [
-    ("rule 1, a human starts one", "intent; no artifact records who asked"),
-    ("rule 6, an independent account does not confer authority",
-     "which of two accounts governs is assigned by a person, and no artifact records it"),
-    ("rule 7, cross-repository feedback goes through the parent",
-     "absence of an action cannot be observed here"),
-    ("rule 8, it explains why the parent is its home, citing what it used",
-     "whether a citation supports its claim is reading"),
-    ("rule 9, it ends with a verdict", "'has gone quiet' is a judgement about elapsed time"),
-    ("the maintenance note carries no technical detail", "what counts as technical is editorial"),
-    ("commands and helpers live in `scripts/`, assistant launchers in `prompts/`",
-     "no mechanical test distinguishes a command from an assistant launcher"),
-    ("`tests/` holds the evidence, not only the tests", "readability in a minute is not measurable"),
-    ("a workflow is defined in prose",
-     "checked elsewhere, per workflow: `prompts_agree` compares the closure "
-     "entry template with the prompt that writes one, and `verdict_vocabulary` "
-     "compares the verdicts Closure defines with the module that enforces them "
-     "-- both in tests/run.py. Whether a workflow added tomorrow has a "
-     "comparison is not decidable from here"),
-    ("a surface that restates a register is compared to it",
-     "the comparison lives with the surface, and tests/run.py holds three: "
-     "`prompts_agree`, `verdict_vocabulary` and `targets_agree`. The SARIF "
-     "helpUri is compared with the check catalogue in tests/cli_cases.py. "
-     "Whether a new surface has a comparison is not decidable from here"),
-    ("coding style", "encouraged and never blocking, so nothing here checks it -- by design"),
-    ("a topic is never about somebody else's discussion file",
-     "what a topic is *about* is semantic; a heuristic here would misfire on legitimate notices"),
-    ("do not add a file per assistant", "a convention about what not to create"),
-    ("the soft form of the maintenance note",
-     "about a repository held to none of this, so no check here runs against one; "
-     "`affiliation_in` reads it for the inventory and never grades anybody"),
-    ("a member shares the approach the vision argues for",
-     "the judgement half of a footing; vision may never acquire a checker"),
-    ("an id is allocated above the highest ever used, including removed topics",
-     "the highest ever used is in Git history once a finished topic is removed, "
-     "and this reads a tree rather than a history -- CI clones are routinely "
-     "shallow. A duplicate *within the file* is caught; a number reused after a "
-     "removal is not"),
-    ("every written document lives in `docs/` and is named in the index",
-     "the index half is checked; the *lives in `docs/`* half is not -- a "
-     "committed document at the repository root is enumerated by nothing here. "
-     "Widening it is an obligation rather than a fix, so it is a contract 2 "
-     "candidate in policy_check/README.md"),
-    ("a link into another repository in this ecosystem resolves",
-     "every `http` target is skipped, so a cross-repository link is the one link "
-     "nothing resolves. Also a contract 2 candidate: it would turn a member red "
-     "for a rename in a tree they do not own"),
-    ("why an associate does not declare",
-     "a repository's own reason for not advertising — not published yet, one "
-     "person's working tree, an arrangement it does not want to oversell. The "
-     "marker is checked for being readable; the choice behind it is nobody's to "
-     "grade, and an associate owes this ecosystem nothing either way"),
+    ("judgement", "anything the policy asks that needs reading rather than "
+     "matching -- intent, tone, whether a citation supports its claim -- is "
+     "outside a mechanical check by design"),
+    ("history", "this reads a tree rather than a history, and CI clones are "
+     "routinely shallow: a discussion id reused after its topic was removed is "
+     "not caught, though a duplicate within the file is"),
+    ("documents outside `docs/`",
+     "the index check enumerates `docs/` only, so a committed document at the "
+     "repository root is seen by nothing here. Widening it is an obligation "
+     "rather than a fix, so it is a contract 2 candidate in policy_check/README.md"),
+    ("links into another repository",
+     "every `http` target is skipped. Resolving them would turn a member red "
+     "for a rename in a tree it does not own; `python3 -m policy_check.outbound` "
+     "does it for this tree, as a command and never a gate"),
 ]
 
 # Written by a run, by path, because a document lives with the thing it
@@ -734,15 +692,16 @@ def check_owner_unadvertised() -> list[str]:
     source = "docs/maintenance.md"
     bad = []
     if MAINTAINERS_ANCHOR not in read(source):
-        bad.append(f"{source} does not link `{MAINTAINERS_ANCHOR}`, so who is "
-                   "accountable is recorded nowhere a reader can follow")
+        bad.append(f"{source} does not link the shared maintainers list "
+                   f"({MAINTAINERS_PAGE}), so who is accountable is recorded "
+                   "nowhere a reader can follow")
     for rel in tracked("*"):
         if os.path.splitext(rel)[1] in BINARY:
             continue
         for m in re.finditer(r"^\*\*Owner:\*\*[ \t]*(.*)$", read(rel), re.M):
             if MAINTAINERS_ANCHOR not in m.group(1):
                 bad.append(f"{rel} records ownership as `{m.group(1).strip()}`; "
-                           f"link `{MAINTAINERS_ANCHOR}` instead of naming a "
+                           f"link {MAINTAINERS_PAGE} instead of naming a "
                            "person, a handle or an affiliation")
     return bad
 
@@ -1180,25 +1139,6 @@ def check_response_gate() -> list[str]:
     return bad
 
 
-def check_declaration_links() -> list[str]:
-    """*Declare it, at the top of your maintenance note* — the link half.
-
-    Reported, never fatal. The declaration is the claim; the link is how a
-    reader who has just been told this repository follows a shared policy finds
-    out what the policy asks. That is worth saying and is not worth turning
-    somebody's build red over — and it had been doing exactly that to two
-    repositories that had joined and said so plainly.
-    """
-    note = maintenance_note(read("README.md"))
-    if not note or not re.search(MEMBER_CLAIM, note.lower()):
-        return []                      # not a declaration; nothing to link from
-    if any(repo in note for repo in POLICY_REPOS) and "policy.md" in note:
-        return []
-    return [f"the declaration does not link to {POLICY_REPO}'s docs/policy.md, so "
-            "a reader is told this repository follows a policy and not where to "
-            "read it"]
-
-
 def check_discussion() -> list[str]:
     """*The discussion file* — reported as minor, never as a build failure.
 
@@ -1450,7 +1390,6 @@ CHECKS_V1 = (
 # correspondence rather than a defect in their tree, and failing a build over
 # the shape of a sentence addressed to a colleague is the wrong instrument.
 MINOR_V1 = (
-    ("the membership declaration links to the policy", check_declaration_links, is_advertised),
     ("the discussion file is well-formed", check_discussion, has("docs/discussion.md")),
     ("the README explains the repository's name", check_name_explained, None),
     ("committed data carries no path out of a home directory", check_local_paths_data, None),

@@ -196,7 +196,7 @@ def local_policy_inputs() -> int:
     #: The ownership statement the policy asks for: a link to the one page that
     #: names anybody. The name form this used to require is `named` below.
     owner = ("**Owner:** [the current list](https://github.com/ajreynol/kanon/"
-             "blob/main/" + policy_check.MAINTAINERS_ANCHOR + ").\n")
+             "blob/main/docs/policy.md" + policy_check.MAINTAINERS_ANCHOR + ").\n")
     named = "**Owner:** `example` — Example Maintainer.\n"
     catalogue = "`policy_check.py`, `close_bug_db`, `deps.json`\n"
     files = {
@@ -243,11 +243,11 @@ def local_policy_inputs() -> int:
         expect("a second page naming an owner instead of linking fails",
                policy_check.check_owner_unadvertised(), True)
         files["README.md"] = "## How this repository is maintained\n\n" + DECLARATION
-        for repo, want in (("kanon", False), ("anoieu", False), ("unrelated", True)):
-            files["README.md"] = ("## How this repository is maintained\n\n"
-                                  + DECLARATION.replace("ajreynol/kanon", "ajreynol/" + repo))
-            expect(f"declaration link to {repo}: {'reported' if want else 'accepted'}",
-                   policy_check.check_declaration_links(), want)
+        # Matched by anchor, so the list may move page or repository.
+        files["docs/maintenance.md"] = ("**Owner:** [the list](https://example.org/"
+                                        "elsewhere.md#human-maintainers).\n" + catalogue)
+        expect("ownership linking the list wherever it lives is accepted",
+               policy_check.check_owner_unadvertised(), False)
     print(f"-- retained policy inputs: {failures} failure(s)")
     return failures
 

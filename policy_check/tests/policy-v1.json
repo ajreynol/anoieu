@@ -25,7 +25,6 @@
     "check_child_unadvertised"
   ],
   "advisory": [
-    "check_declaration_links",
     "check_discussion",
     "check_name_explained",
     "check_local_paths_data",
@@ -54,7 +53,6 @@
     "check_footing_consistent": "when docs/maintenance.md exists",
     "check_associate_floor": "an associate's tree only",
     "check_child_unadvertised": "when tools exists",
-    "check_declaration_links": "unless the tree records `associate`",
     "check_discussion": "when docs/discussion.md exists",
     "check_name_explained": "every tree",
     "check_local_paths_data": "every tree",
