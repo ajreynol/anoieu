@@ -136,6 +136,27 @@ asked: the same file, laid out differently — whitespace and comments, nothing
 else — must get the same answer. The rewrite is deliberately timid, and
 [`anoieu_fuzz/gen.py`](gen.py) says exactly what it will not touch.
 
+### `--mode smt2` — an SMT-LIB script, two solvers
+
+The checkers are SMT-LIB solvers and the case is a script a person wrote.
+[`smt2-solvers.json`](smt2-solvers.json) names cvc5, the reference, and telos;
+each is pointed at a build with `$CVC5` or `$TELOS`. A solver that answers
+`sat`, `unsat` or `unknown` has read the script, and one that prints
+`(error "...")` has refused it. So a solver that answers a script the reference
+refuses is `FUZ0001`, as for proofs, and the reverse is `FUZ0005`. Two solvers
+that both read it and answer `sat` and `unsat` is `FUZ0006`, the one
+disagreement the coarse verdict cannot see. `unknown` contradicts neither.
+
+```bash
+CVC5=<cvc5>/build/bin/cvc5 TELOS=<telos>/.lake/build/bin/telos \
+  python3 -m anoieu_fuzz replay --mode smt2 --config anoieu_fuzz/smt2-solvers.json case.smt2
+```
+
+`replay`, `shrink`, `verify` and `promote` work in this mode. `run` does not:
+the generator and the mutator write Eunoia, and an SMT-LIB generator is not
+written. A promoted smt2 case is skipped by a `verify` whose configuration names
+no solver, which is what CI's does.
+
 ## Where cases come from
 
 Two sources, and the run mixes them.
@@ -341,7 +362,7 @@ python3 -m anoieu_fuzz promote fuzz-findings/X   # keep one: move it into tests/
 python3 -m anoieu_fuzz report                    # record through koine, then display diagnostics
 python3 -m anoieu_fuzz verify                    # do they still do what the record says
 python3 -m anoieu_fuzz explain FUZ0002           # what a code means
-python3 -m anoieu_fuzz list-codes                # the five of them
+python3 -m anoieu_fuzz list-codes                # every one of them
 ```
 
 `replay` is how a reproducer is confirmed on another machine, and `shrink` is
@@ -468,6 +489,7 @@ provoked**, which is the marker that says where a row came from.
 | `FUZ0003` | warning | a checker failed outside its own diagnostic convention |
 | `FUZ0004` | warning | a checker did not answer |
 | `FUZ0005` | warning | a checker refused what the reference accepted |
+| `FUZ0006` | error | two solvers gave opposite answers (`--mode smt2`) |
 
 `python3 -m anoieu_fuzz explain FUZ0002` is the page behind one, written beside
 the code in [`../anoieu_fuzz/codes.py`](codes.py) so the two
@@ -673,6 +695,45 @@ pathos-eo, and pathos for `eo::` symbols and for `a:b`, accept what ethos #315
 now refuses. pathos pins an ethos from before #315, so that is lag rather than a
 finding.
 
+### A third round, with cvc5 and telos
+
+On 2026-12-09 the parsers ran again, with the two SMT-LIB readers added. The
+revisions were cvc5 `de4340a`, telos `fbb2fea` (a local build whose uncommitted
+edits touch two solver files and no reader), ethos `4ee814e0` (0.3.0), logos
+`fcfd6d86`, pathos and pathos-eo `a45755d`, and kairos `0d1e701`, which pins
+logos `1400f582`. About 130 SMT-LIB probes and 100 CPC probes were written by
+hand, and 794 of cvc5's own regressions were run: the 94 that expect an error,
+and 700 sat or unsat ones from `regress0`. Every proof cvc5 or telos wrote was
+checked by ethos, pathos-eo, kairos and pathos, alone and, where the checker
+reads one, against its script as a reference. cvc5 and telos never answered
+`sat` and `unsat` on one of the 700, and nothing crashed.
+
+Four reproducers are promoted, judged by the fuzzer's oracle:
+
+| owner | reproducer | what happens |
+| --- | --- | --- |
+| telos | `(let ((a 1) (a x)) …)` | telos reads a let that binds one name twice, when a binding is a numeral, as the first binding, and answers `sat` where cvc5 answers `unsat`. Its elaborator refuses a repeated binding; a pass before it substitutes numerals and hides the repeat. The first `FUZ0006`, and the reason `--mode smt2` exists |
+| ethos+logos | `dt-collapse-tester` on `(is nil (as nil (L Int)))` | cvc5 writes the tester's constructor without `as`. ethos and pathos-eo refuse the step, because ethos reads `(as nil T)` as an opaque `(_ nil T)`; logos, kairos and pathos accept it |
+| logos | two datatypes named `A` in one `declare-datatypes` | logos and kairos accept it; ethos (#301), pathos-eo and pathos refuse it |
+| logos+telos | `(_ (_ tuple a) (tuple b))` | the documented split over `_` in a proof, now reached by telos's output: logos and kairos get stuck on 2 of the 700, the flat `(tuple a b)` is checked by all five |
+
+Not promoted:
+
+- logos #559 (`ffc54b47`) fixed the three logos rows of the second round, after
+  the revision kairos pins, so kairos still shows all three. Closing them needs
+  the replay [Closure](../bug_db/README.md#closure) asks for.
+- pathos still checks a raw tab, line feed or non-ASCII byte in a string
+  literal, and now also a carriage return, NUL and DEL. That row is open.
+- In reference files every checker refuses some things cvc5 reads: a name given
+  by `:named` used as a term, some `:pattern`s, and Int and Real mixed, such as
+  `(+ x 0.5)` with `x` an Int. A one-argument `(and t)` in a reference no longer
+  matches the `t` cvc5 prints since ethos 0.3.0 made it a partial application,
+  and kairos does not match it either. kairos reads numerals as rationals in a
+  real-only logic, which ethos and pathos-eo do only under `--normalize-num`.
+- telos reads scripts cvc5 refuses, without changing an answer: `007`, `@x` and
+  `.x` declared, `(_ bv8 3)`, a zero-width bit-vector, a second `set-logic`,
+  redeclared constants, and a sort outside the declared logic.
+
 ## Running it in CI
 
 Not on push. A fuzzer that fails a build finds a new bug and turns somebody's
@@ -730,5 +791,6 @@ path is untested here.
 | [`anoieu_fuzz/checkers.py`](checkers.py) | running a checker and reducing what it said to `accept` / `reject` / `abnormal` |
 | [`anoieu_fuzz/triage.py`](triage.py) | the oracle, the buckets, the shrinker and the corpus |
 | [`anoieu_fuzz/cli.py`](cli.py) | `run`, `one`, `replay`, `shrink`, `checkers` |
+| [`anoieu_fuzz/smt2-solvers.json`](smt2-solvers.json) | cvc5 and telos, for `--mode smt2` |
 | [`anoieu_fuzz/cpc-checkers.json`](cpc-checkers.json) | ethos, logos, pathos, pathos-eo and kairos together, for the run in [Against the CPC checkers](#against-the-cpc-checkers-pathos-pathos-eo-and-kairos) |
 | [`tests/fuzz_cases.py`](../tests/fuzz_cases.py) | the harness, against checkers written in the suite so that neither ethos nor logos has to be on the machine |

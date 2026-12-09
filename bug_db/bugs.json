@@ -1939,6 +1939,222 @@
       "seed": "hand-written:logos-attr-order",
       "source": "probe",
       "where": "tests/fuzz/disagreement-ethos-reject-logos-accept-error-path-n-n-ex-0bb5fa/case.cpc:2"
+    },
+    {
+      "id": "95c7c0c96d6eb031",
+      "bug": "FUZ0001-disagreement-ethos-reject-kairos-accept-logos-accept-pat-f6a94c",
+      "tool": "anoieu-fuzz",
+      "description": "kairos, logos, pathos accepted what ethos, pathos-eo refused: Error: <path>:N.N: A step of rule dt-collapse-tester failed to check.",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "bucket": "disagreement-ethos-reject-kairos-accept-logos-accept-pat-f6a94c",
+      "code": "FUZ0001",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "overaccept",
+      "mode": "proof",
+      "note": "the two readings of an ambiguous constructor under as. cvc5 de4340a writes (is nil (as nil (L Int))), the tester's constructor bare, in dt-collapse-tester steps of ordinary proofs (e.g. (assert (not ((_ is nil) (as nil (L Int)))))). ethos reads (as nil T) as the opaque (_ nil T), so CPC's $dt_eq_cons finds nil and (_ nil T) unequal and the step fails; pathos-eo follows ethos. logos, kairos and pathos read both as one nil and accept, so pathos and pathos-eo also disagree. With (is (as nil (L Int)) ...) all five accept. Under logos's semantics the step is valid, so this is ethos refusing cvc5 output rather than an unsound acceptance. ethos+logos: which reading is CPC's; cvc5 (printer) or the $dt_eq_cons signature may be where it is fixed. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: A step of rule dt-collapse-tester failed to check.",
+          "exit": -6,
+          "seconds": 0.405,
+          "status": "rejected"
+        },
+        {
+          "checker": "pathos-eo",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: A step of rule dt-collapse-tester failed to check.",
+          "exit": 1,
+          "seconds": 0.056,
+          "status": "rejected"
+        },
+        {
+          "checker": "logos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.009,
+          "status": "correct"
+        },
+        {
+          "checker": "pathos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.017,
+          "status": "correct"
+        },
+        {
+          "checker": "kairos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.112,
+          "status": "correct"
+        }
+      ],
+      "owner": "ethos+logos",
+      "seed": "hand-written:dt-collapse-tester-as",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-reject-kairos-accept-logos-accept-pat-f6a94c/case.cpc:2"
+    },
+    {
+      "id": "f24b7c370df93769",
+      "bug": "FUZ0001-disagreement-ethos-reject-kairos-accept-logos-accept-pat-c9fb7b",
+      "tool": "anoieu-fuzz",
+      "description": "kairos, logos accepted what ethos, pathos-eo, pathos refused: Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "bucket": "disagreement-ethos-reject-kairos-accept-logos-accept-pat-c9fb7b",
+      "code": "FUZ0001",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "overaccept",
+      "mode": "proof",
+      "note": "logos accepts two datatypes of the same name in one declare-datatypes; ethos (since #301), pathos-eo and pathos refuse it, as SMT-LIB and cvc5 do. logos main has no such check (parseDatatypes, Logos/Parser/Core.lean), and kairos inherits it through its pin. telos also accepts the SMT-LIB input cvc5 refuses and writes such a declaration into its proofs, which kairos then checks as correct. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+          "exit": -6,
+          "seconds": 0.33,
+          "status": "rejected"
+        },
+        {
+          "checker": "pathos-eo",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+          "exit": 1,
+          "seconds": 0.045,
+          "status": "rejected"
+        },
+        {
+          "checker": "logos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.008,
+          "status": "correct"
+        },
+        {
+          "checker": "pathos",
+          "coarse": "reject",
+          "detail": "Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+          "exit": 1,
+          "seconds": 0.009,
+          "status": "rejected"
+        },
+        {
+          "checker": "kairos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.095,
+          "status": "correct"
+        }
+      ],
+      "owner": "logos",
+      "seed": "hand-written:dt-dup-names",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-reject-kairos-accept-logos-accept-pat-c9fb7b/case.cpc:2"
+    },
+    {
+      "id": "0c0a69772d0bcbc3",
+      "bug": "FUZ0005-disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70",
+      "tool": "anoieu-fuzz",
+      "description": "ethos, pathos, pathos-eo accepted what logos, kairos refused: Error: the checker became stuck while loading assumption N:",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "bucket": "disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70",
+      "code": "FUZ0005",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "underaccept",
+      "mode": "proof",
+      "note": "the documented split over _ in a proof (ethos: higher-order application; logos: an indexed operator), now reached by a real producer. telos fbb2fea writes tuples as (_ (_ tuple a) (tuple b)) in its proofs: ethos, pathos-eo and pathos check them, logos and kairos get stuck and say incorrect. Seen on 2 of 700 cvc5 regress0 files run through telos (regress0/proofs/dt-inst-tuple-no-tester.smt2, regress0/datatypes/tuple-update-elim.smt2). The same proof with (tuple a b) is correct under all five. telos: print the flat form; logos: or read _ as ethos's manual does. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)",
+      "outcomes": [
+        {
+          "checker": "ethos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.045,
+          "status": "correct"
+        },
+        {
+          "checker": "pathos-eo",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.042,
+          "status": "correct"
+        },
+        {
+          "checker": "logos",
+          "coarse": "reject",
+          "detail": "Error: the checker became stuck while loading assumption N:",
+          "exit": 1,
+          "seconds": 0.011,
+          "status": "incorrect"
+        },
+        {
+          "checker": "pathos",
+          "coarse": "accept",
+          "detail": "correct",
+          "exit": 0,
+          "seconds": 0.016,
+          "status": "correct"
+        },
+        {
+          "checker": "kairos",
+          "coarse": "reject",
+          "detail": "incorrect",
+          "exit": 1,
+          "seconds": 0.102,
+          "status": "incorrect"
+        }
+      ],
+      "owner": "logos+telos",
+      "seed": "hand-written:tuple-ho",
+      "source": "probe",
+      "where": "tests/fuzz/disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70/case.cpc:2"
+    },
+    {
+      "id": "4097ed6be31ed8c4",
+      "bug": "FUZ0006-contradiction-cvc5-unsat-telos-sat-8e03b6",
+      "tool": "anoieu-fuzz",
+      "description": "telos answered sat where cvc5 answered unsat",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "bucket": "contradiction-cvc5-unsat-telos-sat-8e03b6",
+      "code": "FUZ0006",
+      "evidence": "recorded reproducer; not replayed by this export",
+      "kind": "contradiction",
+      "mode": "smt2",
+      "note": "telos reads a let that binds one name twice, when a binding is a numeral, as the first binding and answers for that problem: here sat, where cvc5 (which takes the last binding) answers unsat. With two numerals, (let ((a 1) (a 2)) (not (= a 1))), cvc5 says sat and telos unsat. The cause is the cvc5Numerals pass (Telos/Frontend/Script.lean, the let case near line 542): it substitutes let-bound numerals into the body with the first binding of a repeated name and drops those bindings, so the elaborator's 'repeated let binding' check (Telos/Frontend/Elab.lean) never sees them; it does refuse (let ((a true) (a false)) a). telos-reader-check reports agree, since it reads the rewritten text. kairos refuses such a let in a reference as 'bound more than once'; ethos and pathos-eo take the last binding, as cvc5 does, and reject telos's proof as not matching the reference. telos's theorems do not cover parsing, so this is no break of them, but its answer is wrong for the script as cvc5 and ethos read it; refusing the script, as the elaborator intends, is the fix. Found at telos fbb2fea (local build, uncommitted edits in two solver files only), cvc5 de4340a",
+      "outcomes": [
+        {
+          "checker": "cvc5",
+          "coarse": "accept",
+          "detail": "unsat",
+          "exit": 0,
+          "seconds": 0.007,
+          "status": "unsat"
+        },
+        {
+          "checker": "telos",
+          "coarse": "accept",
+          "detail": "sat",
+          "exit": 0,
+          "seconds": 0.038,
+          "status": "sat"
+        }
+      ],
+      "owner": "telos",
+      "seed": "hand-written:telos-let-repeated-numeral",
+      "source": "probe",
+      "where": "tests/fuzz/contradiction-cvc5-unsat-telos-sat-8e03b6/case.smt2:2"
     }
   ]
 }

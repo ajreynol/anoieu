@@ -78,9 +78,19 @@ VERDICTS = {
     "incomplete": ACCEPT,
     "incorrect": REJECT,
     "invalid": REJECT,
+    # A solver's answers, in `--mode smt2`. Each says the solver read the
+    # script, which is all the coarse verdict compares; *which* answer it gave
+    # is the status, and two solvers answering `sat` and `unsat` are told apart
+    # by `triage.judge` as a contradiction rather than here.
+    "sat": ACCEPT,
+    "unsat": ACCEPT,
+    "unknown": ACCEPT,
 }
 
-_EXPLAINED = re.compile(r"^\s*(Error|error)\b")
+#: A refusal explained the way the checker explains everything: ethos's and
+#: logos's `Error: ...`, and SMT-LIB's `(error "...")`, which is how cvc5 and
+#: telos say they will not read a script.
+_EXPLAINED = re.compile(r"^\s*\(?(Error|error)\b")
 _ABNORMAL_MARKS = re.compile(
     r"^\s*(Assertion|terminate called|Segmentation|libc\+\+abi|panic|"
     r"thread '\w+' panicked|uncaught exception)",
@@ -198,11 +208,18 @@ def classify(name: str, code: int, out: str, err: str, seconds: float) -> Outcom
     return Outcome(name, "crash", ABNORMAL, _detail(lines), code, seconds)
 
 
+_SMTLIB_ERROR = re.compile(r'^\s*\(error\s+"(.*)"\)\s*$')
+
+
 def _detail(lines: list[str]) -> str:
     """The one line worth keeping: what the checker said was wrong."""
     for line in lines:
         if _EXPLAINED.match(line) or _ABNORMAL_MARKS.match(line):
-            return _portable(line)
+            # SMT-LIB's `(error "...")` is one parenthesised group, which
+            # `_portable` would fold to `(...)` as a quoted term; the message
+            # inside it is the part worth keeping.
+            m = _SMTLIB_ERROR.match(line)
+            return _portable("error: " + m.group(1).replace('""', '"') if m else line)
     return _portable(lines[0]) if lines else ""
 
 

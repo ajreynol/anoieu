@@ -1,11 +1,17 @@
 {
-  "_comment": "Reviewed fixes from ethos 39f2f90c, replayed against the pinned build; the raw-tab string case (854728) is accepted because the pinned ethos predates ethos #309. Original promotion outcomes remain in tests/fuzz/*/finding.json; unlisted verdicts still use those records.",
+  "_comment": "Reviewed fixes from ethos 39f2f90c, replayed against the pinned build; the raw-tab string case (854728) is accepted because the pinned ethos predates ethos #309. The duplicate-datatype case (c9fb7b) is accepted because the pinned ethos predates ethos #301, and the tuple case (0a9f70) is refused because the pinned cvc5 signature predates the dt-inst to dt_inst rename (logos #539). Original promotion outcomes remain in tests/fuzz/*/finding.json; unlisted verdicts still use those records.",
   "commits": {
     "ethos": "04a9b4d41508fb0282567c5ad47b35f67afd48f7"
   },
   "outcomes": {
     "crash-ethos-terminate-called-after-throwing-an-instance--fd1900": {
       "ethos": "reject"
+    },
+    "disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70": {
+      "ethos": "reject"
+    },
+    "disagreement-ethos-reject-kairos-accept-logos-accept-pat-c9fb7b": {
+      "ethos": "accept"
     },
     "disagreement-ethos-reject-logos-reject-pathos-accept-err-854728": {
       "ethos": "accept"

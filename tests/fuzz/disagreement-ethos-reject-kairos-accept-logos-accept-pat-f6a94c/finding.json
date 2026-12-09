@@ -1,0 +1,54 @@
+{
+ "bucket": "disagreement-ethos-reject-kairos-accept-logos-accept-pat-f6a94c",
+ "code": "FUZ0001",
+ "commands": 7,
+ "kind": "overaccept",
+ "mode": "proof",
+ "note": "the two readings of an ambiguous constructor under as. cvc5 de4340a writes (is nil (as nil (L Int))), the tester's constructor bare, in dt-collapse-tester steps of ordinary proofs (e.g. (assert (not ((_ is nil) (as nil (L Int)))))). ethos reads (as nil T) as the opaque (_ nil T), so CPC's $dt_eq_cons finds nil and (_ nil T) unequal and the step fails; pathos-eo follows ethos. logos, kairos and pathos read both as one nil and accept, so pathos and pathos-eo also disagree. With (is (as nil (L Int)) ...) all five accept. Under logos's semantics the step is valid, so this is ethos refusing cvc5 output rather than an unsound acceptance. ethos+logos: which reading is CPC's; cvc5 (printer) or the $dt_eq_cons signature may be where it is fixed. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: A step of rule dt-collapse-tester failed to check.",
+   "exit": -6,
+   "seconds": 0.405,
+   "status": "rejected"
+  },
+  {
+   "checker": "pathos-eo",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: A step of rule dt-collapse-tester failed to check.",
+   "exit": 1,
+   "seconds": 0.056,
+   "status": "rejected"
+  },
+  {
+   "checker": "logos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.009,
+   "status": "correct"
+  },
+  {
+   "checker": "pathos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.017,
+   "status": "correct"
+  },
+  {
+   "checker": "kairos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.112,
+   "status": "correct"
+  }
+ ],
+ "owner": "ethos+logos",
+ "seed": "hand-written:dt-collapse-tester-as",
+ "source": "probe",
+ "summary": "kairos, logos, pathos accepted what ethos, pathos-eo refused: Error: <path>:N.N: A step of rule dt-collapse-tester failed to check."
+}

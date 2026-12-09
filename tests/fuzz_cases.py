@@ -97,6 +97,21 @@ LOGOS_BAD = (
 )
 LOGOS_PARSE = ("", "Error parsing proof: offset 21: expected ')'\n", 1)
 LOGOS_PARTIAL = ("incomplete\n", "Error: assumption 0 has no SMT-LIB translation\n", 2)
+# ... and what an SMT-LIB solver prints, for `--mode smt2`.
+CVC5_UNSAT = ("unsat\n", "", 0)
+CVC5_ERR = ('(error "Parse Error: /tmp/a.smt2:3.14: invalid argument \'007\'")\n', "", 1)
+
+# A solver that always answers `sat`, and one that answers `unsat` but refuses
+# a numeral with a leading zero: two front ends reading one script apart.
+SAT_SOLVER = """import sys
+print("sat")
+"""
+UNSAT_SOLVER = """import sys
+text = open(sys.argv[-1]).read()
+if "007" in text:
+    print('(error "Parse Error: invalid numeral 007")'); sys.exit(1)
+print("unsat")
+"""
 
 
 def write(directory: str, name: str, text: str) -> str:
@@ -187,6 +202,16 @@ def cases(d: str) -> list[tuple[str, bool, str]]:
             (got.status, got.coarse) == (status, coarse),
             f"{got.status}/{got.coarse}",
         )
+    for what, ((o, e, rc), status, coarse) in {
+        "a solver's answer": (CVC5_UNSAT, "unsat", "accept"),
+        "a solver's SMT-LIB (error ...)": (CVC5_ERR, "rejected", "reject"),
+    }.items():
+        got = classify("c", rc, o, e, 0.0)
+        case(f"{what} is {status}", (got.status, got.coarse) == (status, coarse),
+             f"{got.status}/{got.coarse}")
+    got = classify("c", 1, *CVC5_ERR[:2], 0.0)
+    case("and the message inside (error ...) is the detail, not a folded term",
+         got.detail.startswith("error: Parse Error:"), got.detail)
     case(
         "a signal is not on its own a crash",
         classify("c", -6, *ETHOS_ERR[:2][::-1][::-1], 0.0).coarse == "reject",
@@ -238,6 +263,15 @@ def cases(d: str) -> list[tuple[str, bool, str]]:
     case("and the two directions are still different buckets",
          flipped is not None and flipped.bucket != got.bucket,
          f"{flipped.bucket[:34]} / {got.bucket[:34]}" if flipped else "none")
+    answers = [Outcome("a", "sat", "accept"), Outcome("b", "unsat", "accept")]
+    got = judge(empty, answers, reference="b")
+    case("sat against unsat is a contradiction, though both read the script",
+         got is not None and got.kind == "contradiction" and got.code == "FUZ0006",
+         got.kind if got else "none")
+    case("which is an error", CODES["FUZ0006"].severity.value == "error", "")
+    case("and unknown contradicts neither",
+         judge(empty, [Outcome("a", "unknown", "accept"), Outcome("b", "unsat", "accept")]) is None,
+         "")
     got = judge(empty, [Outcome("x", "crash", "abnormal", "boom")])
     case("a crash is a finding on its own", got is not None and got.kind == "crash",
          got.kind if got else "none")
@@ -484,6 +518,22 @@ def cases(d: str) -> list[tuple[str, bool, str]]:
     rc, o, _ = run("replay", "--config", cfg, seed)  # cfg names only the fakes
     case("replay reports what each checker said", rc == 1 and "lenient" in o and "strict" in o,
          o[-200:])
+    solvers = os.path.join(d, "solvers.json")
+    with open(solvers, "w") as f:
+        json.dump({"checkers": {
+            name: {"modes": {"smt2": [sys.executable, write(d, f"{name}.py", body), "{file}"]}}
+            for name, body in (("ref", UNSAT_SOLVER), ("other", SAT_SOLVER))},
+            "reference": "ref"}, f)
+    script = write(d, "a.smt2", "(set-logic ALL)\n(check-sat)\n")
+    rc, o, _ = run("replay", "--mode", "smt2", "--config", solvers, script)
+    case("smt2 replay reports opposite answers as FUZ0006",
+         rc == 1 and "FUZ0006" in o and "contradiction-" in o, o[-200:])
+    script = write(d, "b.smt2", "(set-logic ALL)\n(assert (= 007 7))\n(check-sat)\n")
+    rc, o, _ = run("replay", "--mode", "smt2", "--config", solvers, script)
+    case("and a solver answering what the reference refused as FUZ0001",
+         rc == 1 and "FUZ0001" in o, o[-200:])
+    rc, o, e = run("run", "--mode", "smt2", "--config", solvers, "-n", "1")
+    case("smt2 mode does not generate", rc == 2 and "replays" in e, e[-200:])
     rc, o, _ = run("one", "--seed", "x7", "--mode", "signature")
     case("`one` prints a case and nothing else", rc == 0 and o.startswith("; anoieu-fuzz"),
          o[:60])
@@ -530,7 +580,8 @@ def cases(d: str) -> list[tuple[str, bool, str]]:
 
     case(
         "every kind of finding has a code",
-        set(KIND_TO_CODE) == {"overaccept", "underaccept", "crash", "unexplained", "timeout"},
+        set(KIND_TO_CODE) == {"overaccept", "underaccept", "crash", "unexplained", "timeout",
+                              "contradiction"},
         str(sorted(KIND_TO_CODE)),
     )
     case(

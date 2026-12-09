@@ -1,0 +1,30 @@
+{
+ "bucket": "contradiction-cvc5-unsat-telos-sat-8e03b6",
+ "code": "FUZ0006",
+ "commands": 5,
+ "kind": "contradiction",
+ "mode": "smt2",
+ "note": "telos reads a let that binds one name twice, when a binding is a numeral, as the first binding and answers for that problem: here sat, where cvc5 (which takes the last binding) answers unsat. With two numerals, (let ((a 1) (a 2)) (not (= a 1))), cvc5 says sat and telos unsat. The cause is the cvc5Numerals pass (Telos/Frontend/Script.lean, the let case near line 542): it substitutes let-bound numerals into the body with the first binding of a repeated name and drops those bindings, so the elaborator's 'repeated let binding' check (Telos/Frontend/Elab.lean) never sees them; it does refuse (let ((a true) (a false)) a). telos-reader-check reports agree, since it reads the rewritten text. kairos refuses such a let in a reference as 'bound more than once'; ethos and pathos-eo take the last binding, as cvc5 does, and reject telos's proof as not matching the reference. telos's theorems do not cover parsing, so this is no break of them, but its answer is wrong for the script as cvc5 and ethos read it; refusing the script, as the elaborator intends, is the fix. Found at telos fbb2fea (local build, uncommitted edits in two solver files only), cvc5 de4340a",
+ "outcomes": [
+  {
+   "checker": "cvc5",
+   "coarse": "accept",
+   "detail": "unsat",
+   "exit": 0,
+   "seconds": 0.007,
+   "status": "unsat"
+  },
+  {
+   "checker": "telos",
+   "coarse": "accept",
+   "detail": "sat",
+   "exit": 0,
+   "seconds": 0.038,
+   "status": "sat"
+  }
+ ],
+ "owner": "telos",
+ "seed": "hand-written:telos-let-repeated-numeral",
+ "source": "probe",
+ "summary": "telos answered sat where cvc5 answered unsat"
+}

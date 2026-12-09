@@ -34,7 +34,7 @@ from anoieu_analyzer.diagnostics import Diagnostic, Severity, Span, SourceMap
 from anoieu_analyzer.fingerprint import fingerprint
 from anoieu_analyzer.reporting.database import render as render_database
 
-from .checkers import DEFAULT_CONFIG, from_config
+from .checkers import DEFAULT_CONFIG, from_config, load_config
 from .codes import CODES, code_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +44,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = os.path.join(ROOT, "tests", "fuzz")
 DB = os.path.join(ROOT, "bug_db", "bugs.json")
 DUMP = os.path.join(ROOT, "scratch", "new-fuzz-bugs.json")
+#: The solvers `--mode smt2` compares, which the default configuration of
+#: proof checkers does not name.
+SMT2_CONFIG = os.path.join(ROOT, "anoieu_fuzz", "smt2-solvers.json")
 
 
 def load(corpus: str = "") -> list[dict]:
@@ -82,7 +85,8 @@ def how_to_run(mode: str) -> dict[str, str]:
     calculus it is written against.
     """
     out = {}
-    for checker in from_config(DEFAULT_CONFIG):
+    cfg = load_config(SMT2_CONFIG) if mode == "smt2" else DEFAULT_CONFIG
+    for checker in from_config(cfg):
         argv = checker.argv(mode, "<case>", "<signature>")
         if argv:
             out[checker.name] = " ".join(argv)

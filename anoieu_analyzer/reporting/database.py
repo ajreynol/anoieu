@@ -241,6 +241,9 @@ REPRODUCE = {
               "    --signature <logos>/install/defs/Cpc.cached.eo {path}"),
     "signature": ("ETHOS=<ethos>/build/src/ethos \\\n"
                   "  python3 -m anoieu_fuzz replay --mode signature {path}"),
+    "smt2": ("CVC5=<cvc5>/build/bin/cvc5 TELOS=<telos>/.lake/build/bin/telos \\\n"
+             "  python3 -m anoieu_fuzz replay --mode smt2 \\\n"
+             "    --config anoieu_fuzz/smt2-solvers.json {path}"),
 }
 
 

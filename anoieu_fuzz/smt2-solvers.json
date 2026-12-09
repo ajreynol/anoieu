@@ -1,0 +1,7 @@
+{
+  "checkers": {
+    "cvc5": {"env": "CVC5", "modes": {"smt2": ["cvc5", "{file}"]}},
+    "telos": {"env": "TELOS", "modes": {"smt2": ["telos", "{file}"]}}
+  },
+  "reference": "cvc5"
+}

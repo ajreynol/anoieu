@@ -158,9 +158,32 @@ finding.
 #: What each kind of finding is reported as. The two directions of a
 #: disagreement are different findings with different severities; everything
 #: else is about one checker on its own.
+_code(
+    "FUZ0006",
+    "two solvers gave opposite answers",
+    Severity.ERROR,
+    """
+One solver answered `sat` and another `unsat` on the same SMT-LIB script, in
+`--mode smt2`. At most one of them is right about the script as SMT-LIB defines
+it, so this is never two programs saying the same thing in different words.
+
+Which one is wrong is the question the finding asks, and the answer is often
+not in the solver's search at all: two front ends that read one script as two
+different problems answer both questions correctly. A solver whose answers are
+certified -- telos checks an `unsat` with a verified proof checker and a `sat`
+by evaluating the assertions in its model -- is certifying the problem its
+reader produced, so a contradiction against it points at the reader first.
+
+`unknown` contradicts nothing, and a solver that refuses the script is the
+coarser disagreement `FUZ0001` or `FUZ0005`, with the reference (`cvc5` in
+`anoieu_fuzz/smt2-solvers.json`) deciding the direction.
+""",
+)
+
 KIND_TO_CODE = {
     "overaccept": "FUZ0001",
     "underaccept": "FUZ0005",
+    "contradiction": "FUZ0006",
     "crash": "FUZ0002",
     "unexplained": "FUZ0003",
     "timeout": "FUZ0004",

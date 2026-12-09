@@ -80,6 +80,8 @@ debt is paid: the branch landed on ethos `main` as #241 / `39f2f90c`, and on
 
     python3 -m anoieu_fuzz run --mode proof        # ethos against a second checker
     python3 -m anoieu_fuzz run --mode signature    # arbitrary signatures, at ethos alone
+    python3 -m anoieu_fuzz replay --mode smt2 \
+        --config anoieu_fuzz/smt2-solvers.json case.smt2   # cvc5 against telos, on one script
 
 [`fuzzing.md`](fuzzing.md) is the manual: the oracle, how a
 case is shrunk and promoted, and what a third checker has to do to join in.

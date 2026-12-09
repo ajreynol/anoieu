@@ -1,0 +1,54 @@
+{
+ "bucket": "disagreement-ethos-reject-kairos-accept-logos-accept-pat-c9fb7b",
+ "code": "FUZ0001",
+ "commands": 5,
+ "kind": "overaccept",
+ "mode": "proof",
+ "note": "logos accepts two datatypes of the same name in one declare-datatypes; ethos (since #301), pathos-eo and pathos refuse it, as SMT-LIB and cvc5 do. logos main has no such check (parseDatatypes, Logos/Parser/Core.lean), and kairos inherits it through its pin. telos also accepts the SMT-LIB input cvc5 refuses and writes such a declaration into its proofs, which kairos then checks as correct. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+   "exit": -6,
+   "seconds": 0.33,
+   "status": "rejected"
+  },
+  {
+   "checker": "pathos-eo",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+   "exit": 1,
+   "seconds": 0.045,
+   "status": "rejected"
+  },
+  {
+   "checker": "logos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.008,
+   "status": "correct"
+  },
+  {
+   "checker": "pathos",
+   "coarse": "reject",
+   "detail": "Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes",
+   "exit": 1,
+   "seconds": 0.009,
+   "status": "rejected"
+  },
+  {
+   "checker": "kairos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.095,
+   "status": "correct"
+  }
+ ],
+ "owner": "logos",
+ "seed": "hand-written:dt-dup-names",
+ "source": "probe",
+ "summary": "kairos, logos accepted what ethos, pathos-eo, pathos refused: Error: <path>:N.N: Datatype A is declared more than once in the same declare-datatypes"
+}

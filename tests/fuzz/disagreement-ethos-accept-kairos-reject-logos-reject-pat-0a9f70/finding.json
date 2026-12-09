@@ -1,0 +1,54 @@
+{
+ "bucket": "disagreement-ethos-accept-kairos-reject-logos-reject-pat-0a9f70",
+ "code": "FUZ0005",
+ "commands": 8,
+ "kind": "underaccept",
+ "mode": "proof",
+ "note": "the documented split over _ in a proof (ethos: higher-order application; logos: an indexed operator), now reached by a real producer. telos fbb2fea writes tuples as (_ (_ tuple a) (tuple b)) in its proofs: ethos, pathos-eo and pathos check them, logos and kairos get stuck and say incorrect. Seen on 2 of 700 cvc5 regress0 files run through telos (regress0/proofs/dt-inst-tuple-no-tester.smt2, regress0/datatypes/tuple-update-elim.smt2). The same proof with (tuple a b) is correct under all five. telos: print the flat form; logos: or read _ as ethos's manual does. Found at ethos 4ee814e0, logos fcfd6d86, pathos a45755d, kairos 0d1e701 (pins logos 1400f582), with logos fcfd6d86's Cpc.cached.eo (identical to kairos's and pathos's)",
+ "outcomes": [
+  {
+   "checker": "ethos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.045,
+   "status": "correct"
+  },
+  {
+   "checker": "pathos-eo",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.042,
+   "status": "correct"
+  },
+  {
+   "checker": "logos",
+   "coarse": "reject",
+   "detail": "Error: the checker became stuck while loading assumption N:",
+   "exit": 1,
+   "seconds": 0.011,
+   "status": "incorrect"
+  },
+  {
+   "checker": "pathos",
+   "coarse": "accept",
+   "detail": "correct",
+   "exit": 0,
+   "seconds": 0.016,
+   "status": "correct"
+  },
+  {
+   "checker": "kairos",
+   "coarse": "reject",
+   "detail": "incorrect",
+   "exit": 1,
+   "seconds": 0.102,
+   "status": "incorrect"
+  }
+ ],
+ "owner": "logos+telos",
+ "seed": "hand-written:tuple-ho",
+ "source": "probe",
+ "summary": "ethos, pathos, pathos-eo accepted what logos, kairos refused: Error: the checker became stuck while loading assumption N:"
+}

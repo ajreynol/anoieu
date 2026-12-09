@@ -1,0 +1,8 @@
+; anoieu-fuzz proof case, seed hand-written:dt-collapse-tester-as (probe)
+(declare-datatypes ((L 1)) ((par (T) ((nil) (cons (hd T) (tl (L T)))))))
+(assume @p1 (not (is nil (as nil (L Int)))))
+(step @p2 :rule dt-collapse-tester :args ((= (is nil (as nil (L Int))) true)))
+(step @p3 :rule evaluate :args ((not true)))
+(step @p4 :rule cong :premises (@p2) :args ((not (is nil (as nil (L Int))))))
+(step @p5 :rule trans :premises (@p4 @p3))
+(step @p6 false :rule eq_resolve :premises (@p1 @p5))

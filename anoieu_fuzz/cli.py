@@ -1,6 +1,7 @@
 """The command line of the anoieu fuzzer.
 
     anoieu-fuzz run [--mode proof|signature] [-n N] [--signature Cpc.eo]
+    anoieu-fuzz replay --mode smt2 --config anoieu_fuzz/smt2-solvers.json FILE.smt2
     anoieu-fuzz one --seed S            # print one case, run nothing
     anoieu-fuzz replay FILE             # what each checker says about a file
     anoieu-fuzz shrink FILE             # cut a case down to what still provokes it
@@ -13,7 +14,7 @@ and, once a run has found something worth keeping:
     anoieu-fuzz report --preview        # ask koine what the append would do
     anoieu-fuzz verify                  # do they still do what the record says
     anoieu-fuzz explain FUZ0002         # what a code means
-    anoieu-fuzz list-codes              # the five of them
+    anoieu-fuzz list-codes              # every one of them
 
 `run` exits 1 when it found something, so a nightly job is one line. `promote`
 and `report` succeed only when koine succeeds. Diagnostic formats affect
@@ -108,6 +109,8 @@ class Session:
             self.voc, self.note = load_vocab(self.signature)
         elif self.mode == "proof":
             self.note = "no signature given: cases carry their own declarations"
+        elif self.mode == "smt2":
+            self.note = "SMT-LIB scripts: solvers compared by whether they read it, and by answer"
         if self.mode == "signature":
             self.note += ("; cases extend it" if self.extend
                           else "cases stand alone on a builtin prelude")
@@ -240,6 +243,13 @@ class Session:
 
 
 def cmd_run(args) -> int:
+    if args.mode == "smt2":
+        # The generator and the mutator write Eunoia. An SMT-LIB case is
+        # written by a person and judged here, so this mode stops at the
+        # commands that take a file: replay, shrink and verify.
+        print("-- run writes Eunoia cases; smt2 mode replays, shrinks and verifies "
+              "SMT-LIB scripts given to it", file=sys.stderr)
+        return 2
     session = Session(args)
     live = [c for c in session.checkers if c.modes.get(session.mode)]
     if not live:
@@ -600,7 +610,7 @@ def cmd_verify(args) -> int:
 def cmd_explain(args) -> int:
     text = reporting.explain(args.code)
     if not text:
-        print(f"-- no code called {args.code}; `list-codes` has the four of them",
+        print(f"-- no code called {args.code}; `list-codes` has every one",
               file=sys.stderr)
         return 2
     print(text.rstrip())
@@ -632,8 +642,10 @@ def cmd_checkers(args) -> int:
 
 
 def _common(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--mode", choices=("proof", "signature"), default="proof",
-                   help="write proofs against a fixed signature, or write signatures")
+    p.add_argument("--mode", choices=("proof", "signature", "smt2"), default="proof",
+                   help="write proofs against a fixed signature, or write signatures; "
+                        "smt2 compares SMT-LIB solvers' answers on a given script, "
+                        "for replay, shrink and verify only")
     p.add_argument("--config", default="", help="an anoieu-fuzz.json to lay over the defaults")
     p.add_argument("--checker", action="append", default=[],
                    help="run only this checker; repeatable")

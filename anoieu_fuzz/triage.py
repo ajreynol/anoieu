@@ -133,6 +133,17 @@ def judge(case: Case, outcomes: list[Outcome], reference: str = "") -> Finding |
         # every finding already in the ledger to say something the row next to it
         # already says.
         return Finding(kind, _bucket("disagreement", who, why), summary, case, ran)
+    # Every solver read the script, so the coarse verdicts agree; the answers
+    # may not. `sat` from one and `unsat` from another is the one disagreement
+    # a coarse verdict cannot see, and the most serious a solver can have.
+    # `unknown` contradicts neither.
+    said = {o.status for o in ran}
+    if {"sat", "unsat"} <= said:
+        sat = sorted(o.checker for o in ran if o.status == "sat")
+        unsat = sorted(o.checker for o in ran if o.status == "unsat")
+        summary = f"{', '.join(sat)} answered sat where {', '.join(unsat)} answered unsat"
+        who = "+".join(f"{o.checker}={o.status}" for o in sorted(ran, key=lambda o: o.checker))
+        return Finding("contradiction", _bucket("contradiction", who, ""), summary, case, ran)
     return None
 
 

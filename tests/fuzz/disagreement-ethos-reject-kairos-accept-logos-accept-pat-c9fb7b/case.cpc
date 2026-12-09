@@ -1,0 +1,6 @@
+; anoieu-fuzz proof case, seed hand-written:dt-dup-names (probe)
+(declare-datatypes ((A 0) (A 0)) (((a1)) ((a2))))
+(declare-const b Bool)
+(assume @p1 b)
+(assume @p2 (not b))
+(step @p3 false :rule contra :premises (@p1 @p2))

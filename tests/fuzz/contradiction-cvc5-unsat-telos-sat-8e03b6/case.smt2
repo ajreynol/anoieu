@@ -1,0 +1,6 @@
+; anoieu-fuzz smt2 case, seed hand-written:telos-let-repeated-numeral (probe)
+(set-logic ALL)
+(declare-const x Int)
+(assert (= x 5))
+(assert (let ((a 1) (a x)) (not (= a 5))))
+(check-sat)
